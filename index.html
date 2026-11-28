@@ -1,0 +1,5237 @@
+<!DOCTYPE html>
+<!--
+  =====================================================================
+  Dự án / Project: MingSengBot — Ctool Studio
+  Tác giả / Author: MSCrew
+  Liên hệ / Contact: https://discord.gg/mingsengbot
+  Mẫu ctool / Ctool template: https://minhsanggdvn.github.io/ctool/example.ctool
+  Mã nguồn / Source code: https://github.com/MinhSangGDVN/ctool
+  Giấy phép / License: MIT
+  Tài nguyên bên thứ ba / Third-party Assets:
+    - Twemoji by Twitter / jdecked (CC-BY 4.0)
+    - Inter & JetBrains Mono via Google Fonts (OFL)
+  Cập nhật / Last updated: 28/11/2026 16:00 UTC+7
+  =====================================================================
+-->
+<html lang="vi" data-theme="dark-neutral">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0D0E11" id="meta-theme-color" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>MingSengBot — Ctool Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+
+    :root {
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --font-discord: "gg sans", "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+      --radius-sm: 4px;
+      --radius-md: 6px;
+      --radius-lg: 8px;
+      --radius-pill: 9999px;
+
+      --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.06);
+      --shadow-popover: 0 10px 28px -6px rgb(0 0 0 / 0.32), 0 0 0 1px var(--border-strong);
+
+      --bg-chrome: #0C0D10;
+      --bg-base: #111318;
+      --bg-surface: #15181E;
+      --bg-elevated: #1C2028;
+      --bg-hover: #232833;
+      --border: #242934;
+      --border-strong: #343B4B;
+      --text-primary: #F3F4F6;
+      --text-secondary: #A1A7B5;
+      --text-muted: #6E7687;
+      --accent: #E4E4E7;
+      --accent-hover: #FFFFFF;
+      --accent-subtle: rgba(255, 255, 255, 0.08);
+      --accent-text: #09090B;
+      --canvas-dot: rgba(255, 255, 255, 0.055);
+
+      --success: #10B981;
+      --success-bg: rgba(16, 185, 129, 0.12);
+      --warning: #F59E0B;
+      --warning-bg: rgba(245, 158, 11, 0.13);
+      --danger: #EF4444;
+      --danger-bg: rgba(239, 68, 68, 0.13);
+      --info: #3B82F6;
+
+      --md-code-bg: #1E222B;
+      --md-code-border: #2F3543;
+      --md-code-text: #E5E7EB;
+      --md-quote-border: #4B5563;
+      --md-spoiler-bg: #0A0B0E;
+
+      --dc-bg: #313338;
+      --dc-header: #313338;
+      --dc-border: #26282C;
+      --dc-text: #DBDEE1;
+      --dc-text-strong: #F2F3F5;
+      --dc-muted: #949BA4;
+      --dc-embed-bg: #2B2D31;
+      --dc-input-bg: #383A40;
+      --dc-hover: rgba(255, 255, 255, 0.035);
+      --dc-btn-gray: #4E5058;
+      --dc-btn-gray-hover: #6D6F78;
+      --dc-btn-red: #DA373C;
+      --dc-btn-red-hover: #A1282C;
+      --dc-ephemeral-bg: rgba(88, 101, 242, 0.08);
+      --dc-code-bg: #1E1F22;
+      --dc-code-border: #1A1B1E;
+      --dc-code-inline-border: rgba(255, 255, 255, 0.06);
+      --dc-code-text: #DBDEE1;
+      --dc-spoiler-bg: #1E1F22;
+      --dc-spoiler-revealed: rgba(255, 255, 255, 0.1);
+      --dc-quote-bar: #4E5058;
+
+      color-scheme: dark;
+    }
+
+    [data-theme="light-neutral"] {
+      --bg-chrome: #F4F4F5;
+      --bg-base: #FAFAFA;
+      --bg-surface: #FFFFFF;
+      --bg-elevated: #F4F4F5;
+      --bg-hover: #E8E8EC;
+      --border: #E4E4E7;
+      --border-strong: #D4D4D8;
+      --text-primary: #09090B;
+      --text-secondary: #52525B;
+      --text-muted: #71717A;
+      --accent: #18181B;
+      --accent-hover: #27272A;
+      --accent-subtle: rgba(24, 24, 27, 0.07);
+      --accent-text: #FFFFFF;
+      --canvas-dot: rgba(0, 0, 0, 0.075);
+      --md-code-bg: #F1F2F4;
+      --md-code-border: #D9DCE2;
+      --md-code-text: #18181B;
+      --md-quote-border: #A1A1AA;
+      --md-spoiler-bg: #D4D4D8;
+      color-scheme: light;
+    }
+
+    [data-theme="light-pink"] {
+      --bg-chrome: #FDF2F6;
+      --bg-base: #FFF9FB;
+      --bg-surface: #FFFFFF;
+      --bg-elevated: #FCE8F1;
+      --bg-hover: #F7D4E4;
+      --border: #F1D5E2;
+      --border-strong: #E2B4C9;
+      --text-primary: #1F1218;
+      --text-secondary: #684B58;
+      --text-muted: #8E6E7C;
+      --accent: #DB2777;
+      --accent-hover: #BE185D;
+      --accent-subtle: rgba(219, 39, 119, 0.10);
+      --accent-text: #FFFFFF;
+      --canvas-dot: rgba(219, 39, 119, 0.09);
+      --md-code-bg: #FBEAF2;
+      --md-code-border: #EBC8D8;
+      --md-code-text: #2A1420;
+      --md-quote-border: #D69BB6;
+      --md-spoiler-bg: #E5C1D2;
+      color-scheme: light;
+    }
+
+    [data-theme="light-orange"] {
+      --bg-chrome: #FDF4EE;
+      --bg-base: #FFFBF8;
+      --bg-surface: #FFFFFF;
+      --bg-elevated: #FDECE0;
+      --bg-hover: #F9D9C3;
+      --border: #F0D9C8;
+      --border-strong: #DFBC9F;
+      --text-primary: #1F1610;
+      --text-secondary: #695243;
+      --text-muted: #8C7362;
+      --accent: #EA580C;
+      --accent-hover: #C2410C;
+      --accent-subtle: rgba(234, 88, 12, 0.10);
+      --accent-text: #FFFFFF;
+      --canvas-dot: rgba(234, 88, 12, 0.09);
+      --md-code-bg: #FBF0E7;
+      --md-code-border: #E9CEBA;
+      --md-code-text: #2B1C12;
+      --md-quote-border: #CFA588;
+      --md-spoiler-bg: #E4C5AE;
+      color-scheme: light;
+    }
+
+    [data-theme="light-green"] {
+      --bg-chrome: #F0F9F4;
+      --bg-base: #F8FCFA;
+      --bg-surface: #FFFFFF;
+      --bg-elevated: #E3F5EB;
+      --bg-hover: #CBEAD9;
+      --border: #CEE5D8;
+      --border-strong: #A7CEB8;
+      --text-primary: #0F1D16;
+      --text-secondary: #436152;
+      --text-muted: #668576;
+      --accent: #059669;
+      --accent-hover: #047857;
+      --accent-subtle: rgba(5, 150, 105, 0.10);
+      --accent-text: #FFFFFF;
+      --canvas-dot: rgba(5, 150, 105, 0.09);
+      --md-code-bg: #EAF6EF;
+      --md-code-border: #C3DFCF;
+      --md-code-text: #11241B;
+      --md-quote-border: #8EB8A2;
+      --md-spoiler-bg: #BBD8C7;
+      color-scheme: light;
+    }
+
+    [data-theme="light-blue"] {
+      --bg-chrome: #F0F5FC;
+      --bg-base: #F8FAFE;
+      --bg-surface: #FFFFFF;
+      --bg-elevated: #E3EEFC;
+      --bg-hover: #CEE0F9;
+      --border: #D0DEF0;
+      --border-strong: #ACC4E2;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --accent: #2563EB;
+      --accent-hover: #1D4ED8;
+      --accent-subtle: rgba(37, 99, 235, 0.10);
+      --accent-text: #FFFFFF;
+      --canvas-dot: rgba(37, 99, 235, 0.09);
+      --md-code-bg: #EAF1FB;
+      --md-code-border: #C3D5EE;
+      --md-code-text: #0F172A;
+      --md-quote-border: #94AFCF;
+      --md-spoiler-bg: #C1D3EB;
+      color-scheme: light;
+    }
+
+    [data-theme="dark-neutral"] {
+      --bg-chrome: #0C0D10;
+      --bg-base: #111318;
+      --bg-surface: #15181E;
+      --bg-elevated: #1C2028;
+      --bg-hover: #232833;
+      --border: #242934;
+      --border-strong: #343B4B;
+      --text-primary: #F3F4F6;
+      --text-secondary: #A1A7B5;
+      --text-muted: #6E7687;
+      --accent: #E4E4E7;
+      --accent-hover: #FFFFFF;
+      --accent-subtle: rgba(255, 255, 255, 0.08);
+      --accent-text: #09090B;
+      --canvas-dot: rgba(255, 255, 255, 0.055);
+      --md-code-bg: #1E222B;
+      --md-code-border: #2F3543;
+      --md-code-text: #E5E7EB;
+      --md-quote-border: #4B5563;
+      --md-spoiler-bg: #0A0B0E;
+      color-scheme: dark;
+    }
+
+    [data-theme="dark-pink"] {
+      --bg-chrome: #130C10;
+      --bg-base: #181015;
+      --bg-surface: #20151C;
+      --bg-elevated: #291B24;
+      --bg-hover: #35232E;
+      --border: #36222E;
+      --border-strong: #4D3142;
+      --text-primary: #FAF2F6;
+      --text-secondary: #BCA2B0;
+      --text-muted: #846A78;
+      --accent: #F472B6;
+      --accent-hover: #EC4899;
+      --accent-subtle: rgba(244, 114, 182, 0.14);
+      --accent-text: #1A0B12;
+      --canvas-dot: rgba(244, 114, 182, 0.085);
+      --md-code-bg: #2A1B24;
+      --md-code-border: #452B3B;
+      --md-code-text: #FAF2F6;
+      --md-quote-border: #764E65;
+      --md-spoiler-bg: #110A0E;
+      color-scheme: dark;
+    }
+
+    [data-theme="dark-orange"] {
+      --bg-chrome: #130F0C;
+      --bg-base: #18130F;
+      --bg-surface: #201A14;
+      --bg-elevated: #2A211A;
+      --bg-hover: #362A20;
+      --border: #362A21;
+      --border-strong: #4F3D2F;
+      --text-primary: #FAF5F0;
+      --text-secondary: #BDA999;
+      --text-muted: #877363;
+      --accent: #FB923C;
+      --accent-hover: #F97316;
+      --accent-subtle: rgba(251, 146, 60, 0.14);
+      --accent-text: #1A0F07;
+      --canvas-dot: rgba(251, 146, 60, 0.085);
+      --md-code-bg: #2B221A;
+      --md-code-border: #47372A;
+      --md-code-text: #FAF5F0;
+      --md-quote-border: #7A5F4A;
+      --md-spoiler-bg: #100C09;
+      color-scheme: dark;
+    }
+
+    [data-theme="dark-green"] {
+      --bg-chrome: #0B120E;
+      --bg-base: #0F1713;
+      --bg-surface: #14201A;
+      --bg-elevated: #1B2B23;
+      --bg-hover: #23382E;
+      --border: #21362B;
+      --border-strong: #315040;
+      --text-primary: #F0FAF4;
+      --text-secondary: #9BB8A8;
+      --text-muted: #658272;
+      --accent: #34D399;
+      --accent-hover: #10B981;
+      --accent-subtle: rgba(52, 211, 153, 0.14);
+      --accent-text: #061A12;
+      --canvas-dot: rgba(52, 211, 153, 0.085);
+      --md-code-bg: #1B2B23;
+      --md-code-border: #2D483A;
+      --md-code-text: #F0FAF4;
+      --md-quote-border: #4C7560;
+      --md-spoiler-bg: #080E0B;
+      color-scheme: dark;
+    }
+
+    [data-theme="dark-blue"] {
+      --bg-chrome: #0B101A;
+      --bg-base: #0F1522;
+      --bg-surface: #141C2D;
+      --bg-elevated: #1B263B;
+      --bg-hover: #24334F;
+      --border: #22304A;
+      --border-strong: #33476D;
+      --text-primary: #F0F5FD;
+      --text-secondary: #98A9C7;
+      --text-muted: #647798;
+      --accent: #60A5FA;
+      --accent-hover: #3B82F6;
+      --accent-subtle: rgba(96, 165, 250, 0.14);
+      --accent-text: #071224;
+      --canvas-dot: rgba(96, 165, 250, 0.085);
+      --md-code-bg: #1B263B;
+      --md-code-border: #2E4062;
+      --md-code-text: #F0F5FD;
+      --md-quote-border: #4D6692;
+      --md-spoiler-bg: #080D16;
+      color-scheme: dark;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      background-color: var(--bg-chrome);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      background: none;
+      border: none;
+      outline: none;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    select:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-strong);
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--text-muted);
+    }
+
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+      width: 100%;
+      background: var(--bg-base);
+    }
+
+    .topbar {
+      height: 52px;
+      flex-shrink: 0;
+      background: var(--bg-chrome);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      gap: 8px;
+      z-index: 30;
+    }
+
+    .topbar-left,
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: -0.015em;
+      white-space: nowrap;
+      padding-right: 10px;
+      border-right: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .brand-avatar {
+      width: 24px;
+      height: 24px;
+      border-radius: var(--radius-pill);
+      object-fit: cover;
+      border: 1px solid var(--border-strong);
+      flex-shrink: 0;
+    }
+
+    .brand-badge {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 500;
+      padding: 2px 6px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      line-height: 1;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 32px;
+      padding: 0 11px;
+      border-radius: var(--radius-md);
+      font-size: 12.5px;
+      font-weight: 500;
+      line-height: 1;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease, opacity 0.12s ease;
+      white-space: nowrap;
+      flex-shrink: 0;
+      user-select: none;
+    }
+    .btn svg {
+      flex-shrink: 0;
+    }
+    .btn:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-strong);
+    }
+    .btn:active {
+      transform: translateY(0.5px);
+    }
+    .btn:disabled {
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-text);
+      font-weight: 600;
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-subtle {
+      background: var(--bg-elevated);
+      border-color: var(--border);
+      color: var(--text-primary);
+    }
+    .btn-subtle:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-strong);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: transparent;
+      color: var(--text-secondary);
+    }
+    .btn-ghost:hover {
+      background: var(--bg-elevated);
+      border-color: transparent;
+      color: var(--text-primary);
+    }
+
+    .btn-danger-ghost {
+      background: transparent;
+      border-color: transparent;
+      color: var(--text-muted);
+    }
+    .btn-danger-ghost:hover {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .btn-danger {
+      background: transparent;
+      color: var(--danger);
+      border-color: var(--border);
+    }
+    .btn-danger:hover {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+    }
+
+    .btn-danger-solid {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+    .btn-danger-solid:hover {
+      background: #DC2626;
+      border-color: #DC2626;
+    }
+
+    .btn-icon {
+      width: 32px;
+      padding: 0;
+    }
+
+    .btn-sm {
+      height: 28px;
+      padding: 0 9px;
+      font-size: 12px;
+      gap: 5px;
+    }
+    .btn-sm.btn-icon {
+      width: 28px;
+      padding: 0;
+    }
+
+    .btn-lg {
+      height: 38px;
+      padding: 0 16px;
+      font-size: 13px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 32px;
+      padding: 0 10px;
+      border-radius: var(--radius-md);
+      font-size: 12px;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.12s, border-color 0.12s;
+    }
+    .status-pill:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .status-dot.ok { background: var(--success); }
+    .status-dot.warn { background: var(--warning); }
+    .status-dot.err { background: var(--danger); }
+
+    .project-trigger {
+      max-width: 240px;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .project-trigger-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .project-trigger.is-empty {
+      color: var(--text-muted);
+    }
+
+    .dropdown-wrap {
+      position: relative;
+      min-width: 0;
+    }
+    .dropdown-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      min-width: 256px;
+      max-width: calc(100vw - 20px);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-popover);
+      padding: 6px;
+      z-index: 80;
+      display: none;
+    }
+    .dropdown-menu.left {
+      right: auto;
+      left: 0;
+    }
+    .dropdown-menu.open {
+      display: block;
+    }
+    .dropdown-label {
+      font-size: 10.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      padding: 6px 8px 4px;
+    }
+    .dropdown-scroll {
+      max-height: 220px;
+      overflow-y: auto;
+    }
+    .dropdown-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 8px;
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      color: var(--text-primary);
+      text-align: left;
+      transition: background 0.1s;
+    }
+    .dropdown-item:hover {
+      background: var(--bg-hover);
+    }
+    .dropdown-item.active {
+      background: var(--accent-subtle);
+      font-weight: 500;
+    }
+    .dropdown-item:disabled {
+      opacity: 0.4;
+      pointer-events: none;
+    }
+    .dropdown-item-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+    .dropdown-item-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .dropdown-meta {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+    .dropdown-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 5px 0;
+    }
+    .dropdown-empty {
+      padding: 10px 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .theme-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 2px;
+      width: 304px;
+      max-width: calc(100vw - 32px);
+    }
+    .theme-swatch-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 1px solid rgba(128, 128, 128, 0.35);
+      flex-shrink: 0;
+    }
+
+    .empty-workspace {
+      flex: 1;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      overflow-y: auto;
+      background-color: var(--bg-base);
+      background-image: radial-gradient(var(--canvas-dot) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+    .empty-workspace.visible {
+      display: flex;
+    }
+
+    .empty-card {
+      width: 100%;
+      max-width: 520px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-xs);
+      overflow: hidden;
+    }
+    .empty-card-main {
+      padding: 28px 24px 24px;
+    }
+    .empty-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 12px;
+    }
+    .empty-title {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+    .empty-desc {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      margin-bottom: 20px;
+    }
+    .empty-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .empty-specs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--border);
+      background: var(--bg-chrome);
+    }
+    .empty-spec-item {
+      padding: 12px 14px;
+      border-right: 1px solid var(--border);
+    }
+    .empty-spec-item:last-child {
+      border-right: none;
+    }
+    .empty-spec-k {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 2px;
+    }
+    .empty-spec-v {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .workspace {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 304px minmax(0, 1fr) 420px;
+      min-height: 0;
+      overflow: hidden;
+    }
+    .workspace.hidden {
+      display: none !important;
+    }
+
+    .pane {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+      background: var(--bg-base);
+    }
+    .pane-left {
+      border-right: 1px solid var(--border);
+      background: var(--bg-surface);
+    }
+    .pane-center {
+      background-color: var(--bg-base);
+      background-image: radial-gradient(var(--canvas-dot) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+    .pane-right {
+      border-left: 1px solid var(--border);
+      background: var(--dc-bg);
+    }
+
+    .pane-header {
+      height: 44px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-surface);
+      gap: 8px;
+    }
+    .pane-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .pane-title span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .pane-title svg {
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+    .pane-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .pane-scroll {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      min-height: 0;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .subtabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-surface);
+      flex-shrink: 0;
+    }
+    .subtab {
+      height: 44px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      border-bottom: 2px solid transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: color 0.12s, border-color 0.12s;
+    }
+    .subtab:hover {
+      color: var(--text-primary);
+    }
+    .subtab.active {
+      color: var(--text-primary);
+      border-bottom-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .section-block {
+      padding: 16px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-block:last-child {
+      border-bottom: none;
+    }
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+    .field:last-child {
+      margin-bottom: 0;
+    }
+    .field-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+    .field-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+    .field-count {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .field-count.over {
+      color: var(--danger);
+      font-weight: 600;
+    }
+
+    .input, .textarea {
+      width: 100%;
+      background: var(--bg-base);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 7px 10px;
+      font-size: 13px;
+      color: var(--text-primary);
+      transition: border-color 0.12s, background 0.12s;
+    }
+    .input:hover, .textarea:hover {
+      border-color: var(--border-strong);
+    }
+    .input:focus, .textarea:focus {
+      border-color: var(--accent);
+      outline: none;
+    }
+    .textarea {
+      resize: vertical;
+      min-height: 64px;
+      line-height: 1.45;
+    }
+
+    .id-readonly-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .id-readonly-box {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .id-locked-field {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      height: 32px;
+      padding: 0 9px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      cursor: not-allowed;
+      user-select: all;
+    }
+    .id-locked-field svg {
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+    .field-hint {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: -6px;
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 0;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .toggle-row:first-of-type {
+      padding-top: 2px;
+    }
+    .toggle-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .toggle-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .toggle-title {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+    .toggle-desc {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+    .switch {
+      position: relative;
+      width: 36px;
+      height: 20px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      flex-shrink: 0;
+      transition: background 0.15s;
+    }
+    .switch[aria-checked="true"] {
+      background: var(--accent);
+    }
+    .switch-thumb {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--bg-surface);
+      transition: transform 0.15s;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+    }
+    .switch[aria-checked="true"] .switch-thumb {
+      transform: translateX(16px);
+      background: var(--accent-text);
+    }
+
+    .color-picker-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .sv-square {
+      position: relative;
+      width: 100%;
+      height: 128px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      cursor: crosshair;
+      touch-action: none;
+      overflow: hidden;
+      background-color: #3498db;
+      background-image:
+        linear-gradient(to top, #000000, transparent),
+        linear-gradient(to right, #ffffff, transparent);
+    }
+    .sv-cursor {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.7), inset 0 0 0 1px rgba(0, 0, 0, 0.35);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+    .hue-slider {
+      position: relative;
+      width: 100%;
+      height: 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      cursor: ew-resize;
+      touch-action: none;
+      background: linear-gradient(
+        to right,
+        #ff0000 0%,
+        #ffff00 17%,
+        #00ff00 33%,
+        #00ffff 50%,
+        #0000ff 67%,
+        #ff00ff 83%,
+        #ff0000 100%
+      );
+    }
+    .hue-cursor {
+      position: absolute;
+      top: 50%;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 2px solid #09090B;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+    .color-controls-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .color-preview-chip {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      flex-shrink: 0;
+    }
+    .color-presets {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .color-preset-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(128, 128, 128, 0.35);
+      transition: transform 0.1s;
+      flex-shrink: 0;
+    }
+    .color-preset-btn:hover {
+      transform: scale(1.1);
+    }
+
+    .coverage-bar-wrap {
+      margin-bottom: 14px;
+    }
+    .coverage-bar {
+      display: flex;
+      height: 10px;
+      width: 100%;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+    }
+    .cov-seg {
+      height: 100%;
+      min-width: 1px;
+    }
+    .cov-seg.ok { background: var(--success); }
+    .cov-seg.empty { background: var(--warning); }
+    .cov-seg.gap { background: var(--danger); }
+    .cov-seg.overlap { background: var(--info); }
+
+    .coverage-scale {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+    .coverage-legend {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-top: 10px;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .legend-swatch {
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    .stat-cell {
+      background: var(--bg-base);
+      padding: 10px 12px;
+    }
+    .stat-k {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .stat-v {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-top: 2px;
+    }
+
+    .debug-list {
+      display: flex;
+      flex-direction: column;
+    }
+    .debug-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+    }
+    .debug-row:last-child {
+      border-bottom: none;
+    }
+    .debug-row-main {
+      flex: 1;
+      min-width: 0;
+    }
+    .debug-row-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 2px;
+      flex-wrap: wrap;
+    }
+    .debug-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: var(--radius-sm);
+      flex-shrink: 0;
+      line-height: 1.2;
+    }
+    .debug-tag.err { background: var(--danger-bg); color: var(--danger); }
+    .debug-tag.warn { background: var(--warning-bg); color: var(--warning); }
+    .debug-tag.ok { background: var(--success-bg); color: var(--success); }
+
+    .canvas-scroll {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .canvas-empty {
+      margin: auto;
+      width: 100%;
+      max-width: 420px;
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      background: var(--bg-surface);
+      padding: 28px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .canvas-empty-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .canvas-empty-desc {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+    .canvas-empty-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .range-block {
+      position: relative;
+      flex-shrink: 0;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-strong);
+      border-left: 3px solid var(--accent);
+      background: var(--bg-surface);
+      overflow: hidden;
+      transition: border-color 0.12s, opacity 0.12s;
+    }
+    .range-block.has-empty {
+      border-left-color: var(--warning);
+    }
+    .range-block.has-error {
+      border-left-color: var(--danger);
+    }
+    .range-block.dragging {
+      opacity: 0.45;
+    }
+    .range-block.drop-above {
+      box-shadow: 0 -2px 0 0 var(--accent);
+    }
+    .range-block.drop-below {
+      box-shadow: 0 2px 0 0 var(--accent);
+    }
+    .range-block.line-drop-active {
+      border-color: var(--accent);
+    }
+
+    .range-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border);
+      min-height: 44px;
+    }
+    .range-block.collapsed .range-head {
+      border-bottom: none;
+    }
+    .range-block.collapsed .range-body {
+      display: none;
+    }
+
+    .range-head-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .drag-grip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 24px;
+      color: var(--text-muted);
+      cursor: grab;
+      flex-shrink: 0;
+      border-radius: var(--radius-sm);
+    }
+    .drag-grip:hover {
+      color: var(--text-primary);
+      background: var(--bg-hover);
+    }
+    .drag-grip:active {
+      cursor: grabbing;
+    }
+
+    .range-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      height: 28px;
+      background: var(--bg-base);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 0 6px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .range-num-input {
+      width: 44px;
+      background: transparent;
+      border: none;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+      padding: 2px 1px;
+      border-radius: 3px;
+      -moz-appearance: textfield;
+    }
+    .range-num-input::-webkit-outer-spin-button,
+    .range-num-input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    .range-num-input:focus {
+      background: var(--bg-elevated);
+      outline: 1px solid var(--accent);
+    }
+    .range-sep {
+      color: var(--text-muted);
+      font-size: 11px;
+      user-select: none;
+    }
+
+    .range-meta-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--bg-base);
+      color: var(--text-secondary);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .range-meta-badge.empty {
+      color: var(--warning);
+      border-color: rgba(245, 158, 11, 0.4);
+      background: var(--warning-bg);
+    }
+    .range-meta-badge.err {
+      color: var(--danger);
+      border-color: rgba(239, 68, 68, 0.4);
+      background: var(--danger-bg);
+    }
+
+    .range-head-actions {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .range-body {
+      background: var(--bg-surface);
+    }
+    .line-stack {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .line-row {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: background 0.1s;
+    }
+    .line-row:last-child {
+      border-bottom: none;
+    }
+    .line-row:hover {
+      background: var(--bg-elevated);
+    }
+    .line-row.dragging {
+      opacity: 0.35;
+    }
+    .line-row.drop-before {
+      box-shadow: inset 0 2px 0 0 var(--accent);
+    }
+    .line-row.drop-after {
+      box-shadow: inset 0 -2px 0 0 var(--accent);
+    }
+
+    .line-index {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      min-width: 22px;
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .line-content-preview {
+      flex: 1;
+      min-width: 0;
+      font-size: 13px;
+      color: var(--text-primary);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      word-break: break-word;
+      line-height: 1.5;
+    }
+    .line-content-preview .d-emoji {
+      width: 16px;
+      height: 16px;
+      vertical-align: -3px;
+    }
+    .line-content-preview .d-code-inline {
+      background: var(--md-code-bg);
+      border: 1px solid var(--md-code-border);
+      color: var(--md-code-text);
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-size: 12px;
+    }
+    .line-content-preview .d-code-block {
+      display: inline;
+      background: var(--md-code-bg);
+      border: 1px solid var(--md-code-border);
+      color: var(--md-code-text);
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-size: 11.5px;
+      margin: 0;
+      white-space: pre-wrap;
+    }
+    .line-content-preview .d-subtext {
+      display: inline;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+    .line-content-preview .d-h1,
+    .line-content-preview .d-h2,
+    .line-content-preview .d-h3 {
+      display: inline;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin: 0;
+    }
+    .line-content-preview .d-quote {
+      display: inline;
+      border-left: 2px solid var(--md-quote-border);
+      padding-left: 6px;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+    .line-content-preview .d-spoiler {
+      background: var(--md-spoiler-bg);
+      color: var(--text-muted);
+    }
+
+    .line-meta {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .line-len {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--text-muted);
+      padding: 2px 6px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-base);
+      border: 1px solid var(--border);
+    }
+    .line-len.over {
+      color: var(--danger);
+      background: var(--danger-bg);
+      border-color: rgba(239, 68, 68, 0.35);
+    }
+
+    .empty-range-cta {
+      width: 100%;
+      padding: 14px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      transition: background 0.12s, color 0.12s;
+    }
+    .empty-range-cta:hover {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+    }
+
+    .discord-wrap {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      font-family: var(--font-discord);
+      background: var(--dc-bg);
+      color: var(--dc-text);
+    }
+
+    .discord-wrap.dc-light,
+    .mini-preview-box.dc-light {
+      --dc-bg: #FFFFFF;
+      --dc-header: #FFFFFF;
+      --dc-border: #E3E5E8;
+      --dc-text: #313338;
+      --dc-text-strong: #060607;
+      --dc-muted: #5C5E66;
+      --dc-embed-bg: #F2F3F5;
+      --dc-input-bg: #EBEDEF;
+      --dc-hover: rgba(6, 6, 7, 0.03);
+      --dc-btn-gray: #6D6F78;
+      --dc-btn-gray-hover: #4E5058;
+      --dc-ephemeral-bg: rgba(88, 101, 242, 0.07);
+      --dc-code-bg: #E3E5E8;
+      --dc-code-border: #D4D7DC;
+      --dc-code-inline-border: rgba(0, 0, 0, 0.08);
+      --dc-code-text: #313338;
+      --dc-spoiler-bg: #C7CCD1;
+      --dc-spoiler-revealed: rgba(0, 0, 0, 0.08);
+      --dc-quote-bar: #C7CCD1;
+    }
+
+    .dc-header {
+      height: 44px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      border-bottom: 1px solid var(--dc-border);
+      background: var(--dc-header);
+      gap: 8px;
+    }
+    .dc-channel-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--dc-text-strong);
+      white-space: nowrap;
+    }
+    .dc-hash {
+      color: var(--dc-muted);
+      font-weight: 500;
+      font-size: 18px;
+      line-height: 1;
+    }
+    .dc-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .dc-hdr-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      height: 28px;
+      padding: 0 9px;
+      border-radius: 4px;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--dc-muted);
+      background: transparent;
+      border: 1px solid var(--dc-border);
+      white-space: nowrap;
+      transition: background 0.12s, color 0.12s;
+    }
+    .dc-hdr-btn:hover {
+      color: var(--dc-text-strong);
+      background: var(--dc-hover);
+    }
+
+    .dc-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 0 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .dc-welcome {
+      padding: 8px 16px 14px;
+      border-bottom: 1px solid var(--dc-border);
+      flex-shrink: 0;
+    }
+    .dc-welcome-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--dc-input-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--dc-text-strong);
+      margin-bottom: 8px;
+    }
+    .dc-welcome h3 {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--dc-text-strong);
+      margin-bottom: 3px;
+    }
+    .dc-welcome p {
+      font-size: 13px;
+      color: var(--dc-muted);
+      line-height: 1.45;
+    }
+
+    .dc-msg {
+      display: flex;
+      gap: 14px;
+      padding: 3px 16px;
+      position: relative;
+      flex-shrink: 0;
+    }
+    .dc-msg:hover {
+      background: var(--dc-hover);
+    }
+    .dc-msg.ephemeral {
+      background: var(--dc-ephemeral-bg);
+      border-left: 2px solid #5865F2;
+      padding-top: 7px;
+      padding-bottom: 7px;
+    }
+
+    .dc-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .dc-msg-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .dc-msg-head {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+      line-height: 1.3;
+      margin-bottom: 2px;
+    }
+
+    .dc-username {
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--dc-text-strong);
+    }
+
+    .dc-guild-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 4px;
+      background: rgba(148, 155, 164, 0.16);
+      border: 1px solid rgba(148, 155, 164, 0.22);
+      color: var(--dc-text-strong);
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1;
+    }
+    .dc-guild-tag img {
+      width: 13px;
+      height: 13px;
+      object-fit: contain;
+    }
+
+    .dc-app-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      height: 16px;
+      padding: 0 4px 0 3px;
+      border-radius: 3px;
+      background: #5865F2;
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      line-height: 1;
+    }
+    .dc-app-badge svg {
+      width: 12px;
+      height: 12px;
+      flex-shrink: 0;
+    }
+
+    .dc-timestamp {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--dc-muted);
+      font-variant-numeric: tabular-nums;
+      margin-left: 2px;
+    }
+
+    .dc-text {
+      font-size: 14.5px;
+      line-height: 1.4;
+      color: var(--dc-text);
+      word-break: break-word;
+      white-space: pre-wrap;
+    }
+
+    .dc-embed {
+      margin-top: 4px;
+      background: var(--dc-embed-bg);
+      border-left: 4px solid #3498DB;
+      border-radius: 4px;
+      padding: 12px 14px 12px 12px;
+      max-width: 100%;
+    }
+    .dc-embed-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--dc-text-strong);
+      margin-bottom: 8px;
+      word-break: break-word;
+      line-height: 1.35;
+    }
+    .dc-embed-desc {
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: var(--dc-text);
+      word-break: break-word;
+    }
+    .dc-embed-fields {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 12px;
+      margin-top: 10px;
+    }
+    .dc-embed-field-name {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--dc-text-strong);
+      margin-bottom: 2px;
+    }
+    .dc-embed-field-val {
+      font-size: 12.5px;
+      color: var(--dc-text);
+      word-break: break-word;
+    }
+    .dc-embed-footer {
+      margin-top: 10px;
+      font-size: 11.5px;
+      color: var(--dc-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .dc-components {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .dc-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-width: 40px;
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 3px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: #FFFFFF;
+      background: var(--dc-btn-gray);
+      transition: background 0.12s;
+    }
+    .dc-btn:hover {
+      background: var(--dc-btn-gray-hover);
+    }
+    .dc-btn.danger {
+      background: var(--dc-btn-red);
+    }
+    .dc-btn.danger:hover {
+      background: var(--dc-btn-red-hover);
+    }
+    .dc-btn .d-emoji {
+      width: 17px;
+      height: 17px;
+      margin: 0;
+      vertical-align: middle;
+    }
+
+    .dc-ephemeral-note {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+      font-size: 11.5px;
+      color: var(--dc-muted);
+    }
+    .dc-ephemeral-dismiss {
+      color: #00A8FC;
+      font-size: 11.5px;
+      font-weight: 500;
+    }
+    .dc-ephemeral-dismiss:hover {
+      text-decoration: underline;
+    }
+
+    .d-mention {
+      background: rgba(88, 101, 242, 0.30);
+      color: #C9CDFB;
+      border-radius: 3px;
+      padding: 0 3px;
+      font-weight: 500;
+    }
+    .dc-light .d-mention {
+      background: rgba(88, 101, 242, 0.14);
+      color: #5865F2;
+    }
+    .d-code-inline {
+      font-family: var(--font-mono);
+      font-size: 85%;
+      line-height: 1.25;
+      background: var(--dc-code-bg);
+      color: var(--dc-code-text);
+      border: 1px solid var(--dc-code-inline-border);
+      padding: 0.14em 0.38em;
+      border-radius: 3px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .d-code-block {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.45;
+      background: var(--dc-code-bg);
+      color: var(--dc-code-text);
+      border: 1px solid var(--dc-code-border);
+      border-radius: 4px;
+      padding: 8px 10px;
+      margin: 6px 0;
+      overflow-x: auto;
+      white-space: pre;
+    }
+    .d-link {
+      color: #00A8FC;
+      text-decoration: none;
+    }
+    .d-link:hover {
+      text-decoration: underline;
+    }
+    .d-subtext {
+      display: block;
+      font-size: 11.5px;
+      color: var(--dc-muted);
+      line-height: 1.35;
+      margin-top: 2px;
+    }
+    .d-h1 {
+      display: block;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--dc-text-strong);
+      line-height: 1.3;
+      margin: 6px 0 3px;
+    }
+    .d-h2 {
+      display: block;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--dc-text-strong);
+      line-height: 1.3;
+      margin: 5px 0 2px;
+    }
+    .d-h3 {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--dc-text-strong);
+      line-height: 1.35;
+      margin: 4px 0 2px;
+    }
+    .d-quote {
+      display: block;
+      border-left: 3px solid var(--dc-quote-bar);
+      padding-left: 10px;
+      margin: 4px 0;
+    }
+    .d-list-item {
+      display: block;
+      padding-left: 14px;
+      position: relative;
+    }
+    .d-list-item::before {
+      content: "•";
+      position: absolute;
+      left: 3px;
+      color: var(--dc-muted);
+    }
+    .d-spoiler {
+      background: var(--dc-spoiler-bg);
+      color: transparent;
+      border-radius: 3px;
+      padding: 0 4px;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.12s, color 0.12s;
+    }
+    .d-spoiler:hover {
+      opacity: 0.9;
+    }
+    .d-spoiler.revealed {
+      background: var(--dc-spoiler-revealed);
+      color: inherit;
+    }
+    .d-emoji {
+      width: 1.25em;
+      height: 1.25em;
+      vertical-align: -0.22em;
+      object-fit: contain;
+      display: inline-block;
+    }
+
+    .dc-composer-area {
+      flex-shrink: 0;
+      padding: 0 12px 12px;
+      background: var(--dc-bg);
+    }
+
+    .dc-quick-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 8px 0 6px;
+    }
+    .dc-quick-chips {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      min-width: 0;
+    }
+    .dc-quick-chips::-webkit-scrollbar {
+      display: none;
+    }
+    .dc-chip {
+      height: 26px;
+      padding: 0 8px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      background: var(--dc-input-bg);
+      color: var(--dc-muted);
+      border: 1px solid transparent;
+      white-space: nowrap;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.12s, border-color 0.12s;
+    }
+    .dc-chip:hover {
+      color: var(--dc-text-strong);
+      border-color: var(--dc-border);
+    }
+
+    .dc-help-box {
+      display: none;
+      margin-bottom: 8px;
+      padding: 10px 12px;
+      border-radius: 6px;
+      background: var(--dc-embed-bg);
+      border: 1px solid var(--dc-border);
+      font-size: 12px;
+      color: var(--dc-text);
+      line-height: 1.5;
+    }
+    .dc-help-box.open {
+      display: block;
+    }
+    .dc-help-box code {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      background: var(--dc-code-bg);
+      border: 1px solid var(--dc-code-inline-border);
+      padding: 1px 4px;
+      border-radius: 3px;
+    }
+
+    .dc-input-shell {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--dc-input-bg);
+      border-radius: 8px;
+      padding: 6px 8px 6px 10px;
+      min-height: 44px;
+    }
+    .dc-plus-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--dc-muted);
+      color: var(--dc-input-bg);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+    .dc-cmd-builder {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--dc-text);
+      overflow-x: auto;
+      scrollbar-width: none;
+      white-space: nowrap;
+    }
+    .dc-cmd-builder::-webkit-scrollbar {
+      display: none;
+    }
+    .dc-cmd-static {
+      color: var(--dc-muted);
+      user-select: none;
+    }
+    .dc-cmd-token {
+      background: rgba(88, 101, 242, 0.22);
+      border: 1px solid rgba(88, 101, 242, 0.55);
+      border-radius: 4px;
+      color: var(--dc-text-strong);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 3px 6px;
+      margin: 0 2px;
+      width: 78px;
+      min-width: 56px;
+      text-align: center;
+    }
+    .dc-cmd-token:focus {
+      outline: none;
+      border-color: #5865F2;
+      background: rgba(88, 101, 242, 0.32);
+    }
+
+    .dc-send-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      background: #5865F2;
+      flex-shrink: 0;
+      transition: background 0.12s;
+    }
+    .dc-send-btn:hover {
+      background: #4752C4;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.64);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal-backdrop.confirm-backdrop {
+      z-index: 150;
+    }
+    .modal {
+      width: 100%;
+      max-width: 560px;
+      max-height: 90dvh;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-popover);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .modal-sm {
+      max-width: 440px;
+    }
+    .confirm-modal {
+      max-width: 400px;
+    }
+    .confirm-message {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+    .modal-head {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .modal-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .modal-body {
+      padding: 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .modal-body > * {
+      flex-shrink: 0;
+    }
+    .modal-foot {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      background: var(--bg-chrome);
+      flex-shrink: 0;
+    }
+    .modal-foot-split {
+      justify-content: space-between;
+    }
+    .modal-foot-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .md-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      padding: 5px 6px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-bottom: none;
+      border-radius: var(--radius-md) var(--radius-md) 0 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .md-toolbar::-webkit-scrollbar {
+      display: none;
+    }
+    .md-tool-btn {
+      height: 28px;
+      min-width: 28px;
+      padding: 0 7px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.1s, color 0.1s, border-color 0.1s;
+    }
+    .md-tool-btn:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+      border-color: var(--border);
+    }
+    .md-tool-sep {
+      width: 1px;
+      height: 16px;
+      background: var(--border-strong);
+      margin: 0 3px;
+      flex-shrink: 0;
+    }
+    .textarea-attached {
+      border-top-left-radius: 0;
+      border-top-right-radius: 0;
+      min-height: 124px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+    }
+
+    .mini-preview-box {
+      background: var(--dc-embed-bg);
+      color: var(--dc-text);
+      border-left: 4px solid #3498DB;
+      border-radius: 4px;
+      padding: 10px 12px;
+      font-family: var(--font-discord);
+      font-size: 13.5px;
+      line-height: 1.45;
+      word-break: break-word;
+      max-height: 170px;
+      overflow-y: auto;
+    }
+
+    .line-order-grid {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .custom-select {
+      position: relative;
+      width: 100%;
+      min-width: 0;
+    }
+    .custom-select-trigger {
+      width: 100%;
+      height: 34px;
+      padding: 0 10px;
+      background: var(--bg-base);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      color: var(--text-primary);
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+      transition: border-color 0.12s, background 0.12s;
+    }
+    .custom-select-trigger:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-elevated);
+    }
+    .custom-select.open .custom-select-trigger {
+      border-color: var(--accent);
+    }
+    .custom-select-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+    }
+    .custom-select-chevron {
+      color: var(--text-muted);
+      flex-shrink: 0;
+      transition: transform 0.15s ease;
+    }
+    .custom-select.open .custom-select-chevron {
+      transform: rotate(180deg);
+    }
+    .custom-select-menu {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: calc(100% + 5px);
+      max-height: 210px;
+      overflow-y: auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-popover);
+      padding: 4px;
+      z-index: 120;
+      display: none;
+    }
+    .custom-select.open .custom-select-menu {
+      display: block;
+    }
+    .custom-select-option {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 9px;
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      color: var(--text-primary);
+      text-align: left;
+      transition: background 0.1s;
+    }
+    .custom-select-option:hover {
+      background: var(--bg-hover);
+    }
+    .custom-select-option.selected {
+      background: var(--accent-subtle);
+      font-weight: 500;
+    }
+    .custom-select-opt-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .toast-stack {
+      position: fixed;
+      bottom: 68px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      z-index: 200;
+      pointer-events: none;
+      max-width: calc(100vw - 24px);
+    }
+    .toast {
+      padding: 8px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      font-size: 12.5px;
+      font-weight: 500;
+      box-shadow: var(--shadow-popover);
+      max-width: 100%;
+      text-align: center;
+    }
+
+    .mobile-nav {
+      display: none;
+      flex-shrink: 0;
+      background: var(--bg-chrome);
+      border-top: 1px solid var(--border);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    .mobile-nav.hidden {
+      display: none !important;
+    }
+    .mobile-nav-inner {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      height: 54px;
+    }
+    .mobile-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+      position: relative;
+      white-space: nowrap;
+    }
+    .mobile-tab.active {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+    .mobile-tab.active::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 22%;
+      right: 22%;
+      height: 2px;
+      background: var(--accent);
+      border-radius: 0 0 2px 2px;
+    }
+    .mobile-tab-icon-wrap {
+      position: relative;
+      display: inline-flex;
+    }
+    .mobile-tab-dot {
+      position: absolute;
+      top: -2px;
+      right: -5px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: none;
+    }
+    .mobile-tab-dot.err { display: block; background: var(--danger); }
+    .mobile-tab-dot.warn { display: block; background: var(--warning); }
+
+    @media (max-width: 1080px) {
+      .workspace {
+        display: block;
+        position: relative;
+      }
+      .pane {
+        display: none;
+        height: 100%;
+        width: 100%;
+        border: none;
+      }
+      .pane.mobile-active {
+        display: flex;
+      }
+      .mobile-nav {
+        display: block;
+      }
+      .hide-md {
+        display: none !important;
+      }
+      .project-trigger {
+        max-width: 170px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .topbar {
+        padding: 0 10px;
+        gap: 6px;
+      }
+      .brand {
+        padding-right: 8px;
+      }
+      .brand-name,
+      .brand-badge,
+      .hide-xs {
+        display: none !important;
+      }
+      .project-trigger {
+        max-width: 145px;
+        padding: 0 8px;
+      }
+      #btn-import-ctool {
+        width: 32px;
+        padding: 0;
+      }
+      #theme-dropdown,
+      #project-dropdown {
+        position: fixed;
+        top: 58px;
+        left: 10px;
+        right: 10px;
+        min-width: 0;
+        width: auto;
+        max-width: none;
+      }
+      .theme-grid {
+        width: 100%;
+        max-width: none;
+      }
+      .canvas-scroll {
+        padding: 12px 10px;
+        gap: 10px;
+      }
+      .range-head {
+        padding: 8px;
+        gap: 6px;
+      }
+      .range-head-left {
+        gap: 6px;
+      }
+      .drag-grip {
+        display: none;
+      }
+      .range-num-input {
+        width: 38px;
+        font-size: 11.5px;
+      }
+      .range-pill {
+        padding: 0 5px;
+      }
+      .line-row {
+        padding: 10px;
+        gap: 8px;
+      }
+      .dc-embed-fields {
+        grid-template-columns: 1fr;
+      }
+      .dc-msg {
+        padding: 3px 12px;
+        gap: 10px;
+      }
+      .dc-avatar {
+        width: 34px;
+        height: 34px;
+      }
+      .empty-card-main {
+        padding: 22px 18px 20px;
+      }
+      .empty-specs {
+        grid-template-columns: 1fr;
+      }
+      .empty-spec-item {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+      .empty-spec-item:last-child {
+        border-bottom: none;
+      }
+      .modal-backdrop {
+        padding: 12px;
+        align-items: center;
+      }
+      .modal {
+        max-height: 88dvh;
+      }
+      .modal-body {
+        padding: 14px;
+      }
+      .modal-foot {
+        padding: 10px 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand">
+          <img class="brand-avatar" src="https://cdn.discordapp.com/avatars/1401577898338684988/ee7709095c0ff7106cdacb3aa6236ef4.png?size=1024" alt="MingSengBot" />
+          <span class="brand-name">MingSengBot</span>
+          <span class="brand-badge">ctool</span>
+        </div>
+
+        <div class="dropdown-wrap">
+          <button class="btn project-trigger is-empty" id="btn-project-menu" type="button" aria-haspopup="true">
+            <span class="project-trigger-name" id="active-project-label">Chưa chọn dự án</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="dropdown-menu left" id="project-dropdown">
+            <div class="dropdown-label">Dự án đã lưu</div>
+            <div class="dropdown-scroll" id="project-list-container"></div>
+            <div class="dropdown-divider"></div>
+            <button class="dropdown-item" id="btn-new-project" type="button">
+              <span class="dropdown-item-left">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+                <span>Tạo Ctool mới</span>
+              </span>
+            </button>
+            <button class="dropdown-item" id="btn-duplicate-project" type="button">
+              <span class="dropdown-item-left">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span>Nhân bản dự án</span>
+              </span>
+            </button>
+            <button class="dropdown-item" id="btn-delete-project" type="button" style="color:var(--danger);">
+              <span class="dropdown-item-left">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                <span>Xóa dự án hiện tại</span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <button class="status-pill hide-md" id="btn-top-coverage" type="button" title="Xem Debug phủ sóng %" style="display:none;">
+          <span class="status-dot ok" id="top-cov-dot"></span>
+          <span class="mono" id="top-cov-text">100%</span>
+        </button>
+
+        <div class="dropdown-wrap">
+          <button class="btn btn-icon" id="btn-theme-menu" type="button" title="Đổi giao diện (10 chủ đề)" aria-label="Đổi giao diện">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </button>
+          <div class="dropdown-menu" id="theme-dropdown">
+            <div class="dropdown-label">Giao diện &amp; màu thanh hệ thống</div>
+            <div class="theme-grid" id="theme-grid"></div>
+          </div>
+        </div>
+
+        <input type="file" id="file-import-ctool" accept=".ctool" hidden />
+        <button class="btn" id="btn-import-ctool" type="button" title="Nhập file .ctool nhị phân">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <span class="hide-xs">Nhập</span>
+        </button>
+
+        <button class="btn btn-primary" id="btn-export-ctool" type="button" title="Xuất file .ctool nhị phân cho MingSengBot" disabled>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Xuất<span class="hide-xs"> .ctool</span></span>
+        </button>
+      </div>
+    </header>
+
+    <section class="empty-workspace" id="empty-workspace" aria-label="Bắt đầu">
+      <div class="empty-card">
+        <div class="empty-card-main">
+          <div class="empty-kicker">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+            <span>MingSengBot Ctool Studio</span>
+          </div>
+          <h1 class="empty-title">Chưa có Ctool nào được tạo</h1>
+          <p class="empty-desc">
+            Thiết kế kịch bản mốc phần trăm, kiểm tra độ phủ 0.0%–100.0%, xem trước trực tiếp Discord Embed chuẩn xác và xuất file nhị phân <span class="mono">.ctool</span>.
+          </p>
+          <div class="empty-actions">
+            <button class="btn btn-primary btn-lg" id="btn-empty-create" type="button">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+              <span>Tạo Ctool mới</span>
+            </button>
+            <button class="btn btn-lg" id="btn-empty-import" type="button">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <span>Nhập file .ctool</span>
+            </button>
+          </div>
+        </div>
+        <div class="empty-specs">
+          <div class="empty-spec-item">
+            <div class="empty-spec-k">Ctool Studio</div>
+            <div class="empty-spec-v">Phiên bản trình biên tập ngay trên trình duyệt của bạn.</div>
+          </div>
+          <div class="empty-spec-item">
+            <div class="empty-spec-k">Một trang web của MSCrew</div>
+            <div class="empty-spec-v">Liên kết chính thức với MingSengBot, có thể nhập ctool đã chỉnh sửa ở đây lên Discord.</div>
+          </div>
+          <div class="empty-spec-item">
+            <div class="empty-spec-k">Discord Live</div>
+            <div class="empty-spec-v">Hỗ trợ Markdown, code, emoji, Embed và xem trước trực tiếp</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <main class="workspace hidden" id="main-workspace">
+      <aside class="pane pane-left" id="pane-settings" data-mobile-pane="settings">
+        <div class="subtabs">
+          <button class="subtab active" data-left-tab="config" type="button">Cấu hình</button>
+          <button class="subtab" data-left-tab="debug" type="button">
+            <span>Debug</span>
+            <span class="debug-tag ok" id="debug-tab-badge">OK</span>
+          </button>
+        </div>
+
+        <div class="pane-scroll" id="left-tab-config">
+          <div class="section-block">
+            <div class="section-label">
+              <span>Thông tin cơ bản</span>
+            </div>
+
+            <div class="id-readonly-grid">
+              <div class="id-readonly-box">
+                <span class="field-label">ID số</span>
+                <div class="id-locked-field" title="ID số cố định là 0 khi xem trước">
+                  <span>0</span>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                </div>
+              </div>
+              <div class="id-readonly-box">
+                <span class="field-label">ID chữ</span>
+                <div class="id-locked-field" title="ID chữ cố định là example khi xem trước">
+                  <span>example</span>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                </div>
+              </div>
+            </div>
+            <p class="field-hint">ID số và ID chữ cố định trong trình chỉnh sửa, bot sẽ cấp tự động khi tải lên Discord.</p>
+
+            <div class="field">
+              <div class="field-head">
+                <label class="field-label" for="inp-name">Tên Tool</label>
+                <span class="field-count" id="cnt-name">0/50</span>
+              </div>
+              <input class="input" id="inp-name" type="text" maxlength="50" placeholder="Ví dụ: Máy đo độ may mắn" />
+            </div>
+
+            <div class="field">
+              <div class="field-head">
+                <label class="field-label" for="inp-desc">Mô tả ngắn</label>
+                <span class="field-count" id="cnt-desc">0/75</span>
+              </div>
+              <textarea class="textarea" id="inp-desc" maxlength="75" rows="2" placeholder="Mô tả ngắn gọn công dụng của tool..."></textarea>
+            </div>
+          </div>
+
+          <div class="section-block">
+            <div class="section-label">
+              <span>Màu Embed</span>
+              <span class="mono" id="embed-color-hex-label">#3498DB</span>
+            </div>
+            <div class="color-picker-wrap">
+              <div class="sv-square" id="sv-square">
+                <div class="sv-cursor" id="sv-cursor"></div>
+              </div>
+              <div class="hue-slider" id="hue-slider">
+                <div class="hue-cursor" id="hue-cursor"></div>
+              </div>
+              <div class="color-controls-row">
+                <div class="color-preview-chip" id="color-preview-chip"></div>
+                <input class="input mono" id="inp-hex" type="text" maxlength="8" placeholder="#3498DB" style="flex:1;height:32px;" />
+              </div>
+              <div class="color-presets" id="color-presets"></div>
+            </div>
+          </div>
+
+          <div class="section-block">
+            <div class="section-label">Quyền tương tác</div>
+            <div class="toggle-row">
+              <div class="toggle-info">
+                <span class="toggle-title">Cho phép Fork</span>
+                <span class="toggle-desc">Người khác có thể nhân bản tool</span>
+              </div>
+              <button class="switch" id="toggle-fork" type="button" role="switch" aria-checked="true">
+                <span class="switch-thumb"></span>
+              </button>
+            </div>
+            <div class="toggle-row">
+              <div class="toggle-info">
+                <span class="toggle-title">Cho phép Đóng góp</span>
+                <span class="toggle-desc">Nhận gợi ý câu thoại qua nút đóng góp</span>
+              </div>
+              <button class="switch" id="toggle-contribute" type="button" role="switch" aria-checked="true">
+                <span class="switch-thumb"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="pane-scroll" id="left-tab-debug" style="display:none;">
+          <div class="section-block">
+            <div class="section-label">Độ phủ mốc 0.0% — 100.0%</div>
+            <div class="coverage-bar-wrap">
+              <div class="coverage-bar" id="coverage-bar"></div>
+              <div class="coverage-scale">
+                <span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span>
+              </div>
+              <div class="coverage-legend">
+                <div class="legend-item"><span class="legend-swatch" style="background:var(--success)"></span>Đủ thoại</div>
+                <div class="legend-item"><span class="legend-swatch" style="background:var(--warning)"></span>Thiếu thoại</div>
+                <div class="legend-item"><span class="legend-swatch" style="background:var(--danger)"></span>Chưa có mốc</div>
+                <div class="legend-item"><span class="legend-swatch" style="background:var(--info)"></span>Chồng lấn</div>
+              </div>
+            </div>
+
+            <div class="stat-grid">
+              <div class="stat-cell">
+                <div class="stat-k">Độ phủ hợp lệ</div>
+                <div class="stat-v" id="stat-coverage">0%</div>
+              </div>
+              <div class="stat-cell">
+                <div class="stat-k">Tổng câu thoại</div>
+                <div class="stat-v" id="stat-lines">0</div>
+              </div>
+              <div class="stat-cell">
+                <div class="stat-k">Số mốc %</div>
+                <div class="stat-v" id="stat-ranges">0</div>
+              </div>
+              <div class="stat-cell">
+                <div class="stat-k">Discord API</div>
+                <div class="stat-v" id="stat-api">Hợp lệ</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-block">
+            <div class="section-label">
+              <span>Chẩn đoán cấu hình</span>
+              <span class="mono" id="debug-issue-count">0 vấn đề</span>
+            </div>
+            <div id="debug-bulk-wrap" style="display:none;margin-bottom:10px;">
+              <button class="btn btn-sm btn-subtle" id="btn-fill-all-gaps" type="button" style="width:100%;">
+                + Tự động bù tất cả khoảng trống
+              </button>
+            </div>
+            <div class="debug-list" id="debug-list"></div>
+          </div>
+        </div>
+      </aside>
+
+      <section class="pane pane-center mobile-active" id="pane-blocks" data-mobile-pane="blocks">
+        <div class="pane-header">
+          <div class="pane-title">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+            <span>Mốc % &amp; Câu thoại</span>
+          </div>
+          <div class="pane-header-actions">
+            <button class="btn btn-sm btn-ghost" id="btn-sort-ranges" type="button" title="Sắp xếp mốc từ 0% đến 100%">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M7 12h10M11 18h2"/></svg>
+              <span class="hide-xs">Sắp xếp</span>
+            </button>
+            <button class="btn btn-sm btn-subtle" id="btn-add-range" type="button" title="Thêm mốc phần trăm mới">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+              <span>Thêm mốc</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="pane-scroll canvas-scroll" id="blocks-canvas"></div>
+      </section>
+
+      <section class="pane pane-right" id="pane-preview" data-mobile-pane="preview">
+        <div class="discord-wrap" id="discord-wrap">
+          <div class="dc-header">
+            <div class="dc-channel-title">
+              <span class="dc-hash">#</span>
+              <span>general</span>
+            </div>
+            <div class="dc-header-actions">
+              <button class="dc-hdr-btn" id="btn-dc-mode" type="button" title="Đổi nền Discord Sáng/Tối">Tối</button>
+              <button class="dc-hdr-btn" id="btn-dc-clear" type="button" title="Xóa lịch sử chat test">Xóa chat</button>
+            </div>
+          </div>
+
+          <div class="dc-messages" id="dc-messages">
+            <div class="dc-welcome">
+              <div class="dc-welcome-icon">#</div>
+              <h3>Chào mừng đến với #general!</h3>
+              <p>Môi trường giả lập MingSengBot trực tiếp. Gửi lệnh bên dưới để test mốc % và kiểm tra hiển thị Discord Embed.</p>
+            </div>
+          </div>
+
+          <div class="dc-composer-area">
+            <div class="dc-help-box" id="dc-help-box">
+              <strong>Tham số kiểm thử lệnh:</strong><br />
+              • <code>random</code> — Quay ngẫu nhiên từ <code>0.0%</code> đến <code>100.0%</code>.<br />
+              • <code>Số cố định</code> — Nhập từ <code>0</code> đến <code>100</code> (vd: <code>19.9</code>, <code>69.5</code>) để test đúng mốc đó.<br />
+              • <code>Khoảng %</code> — Nhập dạng <code>50-100</code> hoặc <code>10.5-20</code> để quay ngẫu nhiên trong đoạn đó.<br />
+              • Nếu nhập sai cú pháp hoặc vượt phạm vi, hệ thống tự đặt lại về <code>random</code>.
+            </div>
+
+            <div class="dc-quick-bar">
+              <div class="dc-quick-chips">
+                <button class="dc-chip" data-test-val="random" type="button">random</button>
+                <button class="dc-chip" data-test-val="0" type="button">0%</button>
+                <button class="dc-chip" data-test-val="50" type="button">50%</button>
+                <button class="dc-chip" data-test-val="50-100" type="button">50-100</button>
+                <button class="dc-chip" data-test-val="100" type="button">100%</button>
+              </div>
+              <button class="dc-chip" id="btn-dc-help" type="button" title="Hướng dẫn tham số">? Trợ giúp</button>
+            </div>
+
+            <div class="dc-input-shell">
+              <span class="dc-plus-icon" aria-hidden="true">+</span>
+              <div class="dc-cmd-builder">
+                <span class="dc-cmd-static">sctool [local]&amp;[</span>
+                <input class="dc-cmd-token" id="dc-cmd-token" type="text" value="random" aria-label="Giá trị % test" spellcheck="false" autocomplete="off" />
+                <span class="dc-cmd-static">%]</span>
+              </div>
+              <button class="dc-send-btn" id="btn-dc-send" type="button" title="Gửi lệnh (Enter)" aria-label="Gửi lệnh">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="mobile-nav hidden" id="mobile-nav" aria-label="Điều hướng">
+      <div class="mobile-nav-inner">
+        <button class="mobile-tab active" data-mobile-tab="blocks" type="button">
+          <span class="mobile-tab-icon-wrap">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          </span>
+          <span>Khối lệnh</span>
+        </button>
+        <button class="mobile-tab" data-mobile-tab="settings" type="button">
+          <span class="mobile-tab-icon-wrap">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span class="mobile-tab-dot" id="mobile-debug-dot"></span>
+          </span>
+          <span>Cài đặt</span>
+        </button>
+        <button class="mobile-tab" data-mobile-tab="preview" type="button">
+          <span class="mobile-tab-icon-wrap">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </span>
+          <span>Discord Live</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <div class="modal-backdrop" id="modal-line-editor">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="line-modal-title">
+      <div class="modal-head">
+        <span class="modal-title" id="line-modal-title">Chỉnh sửa câu thoại</span>
+        <button class="btn btn-ghost btn-icon btn-sm" id="btn-close-line-modal" type="button" aria-label="Đóng">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <div class="field-head">
+            <label class="field-label" for="line-editor-textarea">Nội dung câu thoại</label>
+            <span class="field-count" id="line-editor-count">0/3500</span>
+          </div>
+          <div class="md-toolbar" id="md-toolbar">
+            <button class="md-tool-btn" data-wrap="**" type="button" title="In đậm"><strong>B</strong></button>
+            <button class="md-tool-btn" data-wrap="*" type="button" title="In nghiêng"><em>I</em></button>
+            <button class="md-tool-btn" data-wrap="__" type="button" title="Gạch chân"><u>U</u></button>
+            <button class="md-tool-btn" data-wrap="~~" type="button" title="Gạch ngang"><del>S</del></button>
+            <span class="md-tool-sep"></span>
+            <button class="md-tool-btn" data-wrap="`" type="button" title="Code inline">`code`</button>
+            <button class="md-tool-btn" data-insert="```\ncode\n```" type="button" title="Code block">```</button>
+            <button class="md-tool-btn" data-wrap="||" type="button" title="Spoiler">||?||</button>
+            <span class="md-tool-sep"></span>
+            <button class="md-tool-btn" data-insert="> trích dẫn" type="button" title="Trích dẫn">&gt; Quote</button>
+            <button class="md-tool-btn" data-insert="-# chữ nhỏ" type="button" title="Chữ phụ nhỏ">-# Sub</button>
+            <button class="md-tool-btn" data-insert="[tiêu đề](https://example.com)" type="button" title="Liên kết">Link</button>
+            <button class="md-tool-btn" data-insert="@Người dùng" type="button" title="Mention">@User</button>
+            <button class="md-tool-btn" data-insert="<:emoji:1549728888706437121>" type="button" title="Emoji tĩnh">&lt;:e:id&gt;</button>
+            <button class="md-tool-btn" data-insert="<a:anim:1459793176331157674>" type="button" title="Emoji động">&lt;a:e:id&gt;</button>
+          </div>
+          <textarea class="textarea textarea-attached" id="line-editor-textarea" maxlength="3500" placeholder="Nhập câu thoại kết quả (hỗ trợ Discord Markdown & Emoji)..."></textarea>
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <span class="field-label">Xem trước trong Discord Embed</span>
+            <span class="field-count" id="line-api-hint">An toàn Discord API</span>
+          </div>
+          <div class="mini-preview-box" id="line-mini-preview"></div>
+        </div>
+
+        <div class="field" id="line-move-wrap">
+          <div class="field-head">
+            <span class="field-label">Thuộc mốc %</span>
+          </div>
+          <div class="line-order-grid">
+            <div class="custom-select" id="line-move-select">
+              <button class="custom-select-trigger" id="line-move-trigger" type="button" aria-haspopup="listbox" aria-expanded="false">
+                <span class="custom-select-label" id="line-move-label">Chọn mốc %</span>
+                <svg class="custom-select-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="custom-select-menu" id="line-move-menu" role="listbox"></div>
+            </div>
+            <div style="display:flex;gap:4px;" id="line-reorder-btns">
+              <button class="btn btn-icon" id="btn-line-move-up" type="button" title="Đẩy lên trên">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m18 15-6-6-6 6"/></svg>
+              </button>
+              <button class="btn btn-icon" id="btn-line-move-down" type="button" title="Đẩy xuống dưới">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot modal-foot-split">
+        <button class="btn btn-danger" id="btn-delete-line-modal" type="button">Xóa</button>
+        <div class="modal-foot-group">
+          <button class="btn" id="btn-cancel-line-modal" type="button">Hủy</button>
+          <button class="btn btn-primary" id="btn-save-line-modal" type="button">Lưu</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modal-new-project">
+    <div class="modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="new-proj-modal-title">
+      <div class="modal-head">
+        <span class="modal-title" id="new-proj-modal-title">Tạo Ctool mới</span>
+        <button class="btn btn-ghost btn-icon btn-sm" id="btn-close-new-modal" type="button" aria-label="Đóng">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <div class="field-head">
+            <label class="field-label" for="new-proj-name">Tên Tool</label>
+            <span class="field-count" id="new-cnt-name">0/50</span>
+          </div>
+          <input class="input" id="new-proj-name" type="text" maxlength="50" placeholder="Ví dụ: Máy đo độ may mắn" />
+        </div>
+        <div class="field">
+          <div class="field-head">
+            <label class="field-label" for="new-proj-desc">Mô tả ngắn</label>
+            <span class="field-count" id="new-cnt-desc">0/75</span>
+          </div>
+          <textarea class="textarea" id="new-proj-desc" maxlength="75" rows="2" placeholder="Mô tả công dụng của tool..."></textarea>
+        </div>
+        <div class="toggle-row" style="padding:4px 0 0;border:none;">
+          <div class="toggle-info">
+            <span class="toggle-title">Chia sẵn 5 mốc trống (0%–100%)</span>
+            <span class="toggle-desc">Tạo sẵn 5 khoảng 20% chưa có câu thoại</span>
+          </div>
+          <button class="switch" id="toggle-new-preset-ranges" type="button" role="switch" aria-checked="true">
+            <span class="switch-thumb"></span>
+          </button>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn" id="btn-cancel-new-modal" type="button">Hủy</button>
+        <button class="btn btn-primary" id="btn-confirm-new-modal" type="button">Tạo dự án</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modal-url-template">
+    <div class="modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="tpl-modal-title">
+      <div class="modal-head">
+        <span class="modal-title" id="tpl-modal-title">Tạo dự án từ liên kết Discord</span>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:13px;color:var(--text-secondary);line-height:1.5;">
+          Liên kết chứa cấu hình tạo Ctool mới từ MingSengBot. Xác nhận tạo dự án mới với thiết lập bên dưới?
+        </p>
+        <div class="field">
+          <div class="field-head">
+            <label class="field-label" for="tpl-name">Tên Tool</label>
+            <span class="field-count" id="tpl-cnt-name">0/50</span>
+          </div>
+          <input class="input" id="tpl-name" type="text" maxlength="50" />
+        </div>
+        <div class="field">
+          <div class="field-head">
+            <label class="field-label" for="tpl-desc">Mô tả ngắn</label>
+            <span class="field-count" id="tpl-cnt-desc">0/75</span>
+          </div>
+          <textarea class="textarea" id="tpl-desc" maxlength="75" rows="2"></textarea>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn" id="btn-tpl-skip" type="button">Bỏ qua</button>
+        <button class="btn btn-primary" id="btn-tpl-confirm" type="button">Xác nhận tạo</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop confirm-backdrop" id="modal-confirm">
+    <div class="modal confirm-modal" role="alertdialog" aria-modal="true" aria-labelledby="confirm-modal-title" aria-describedby="confirm-modal-message">
+      <div class="modal-head">
+        <span class="modal-title" id="confirm-modal-title">Xác nhận</span>
+        <button class="btn btn-ghost btn-icon btn-sm" id="btn-confirm-close" type="button" aria-label="Đóng">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p class="confirm-message" id="confirm-modal-message"></p>
+      </div>
+      <div class="modal-foot">
+        <button class="btn" id="btn-confirm-cancel" type="button">Hủy</button>
+        <button class="btn btn-danger-solid" id="btn-confirm-ok" type="button">Xác nhận</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toast-stack"></div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const FIXED_NUMERIC_ID = "0";
+      const FIXED_CUSTOM_ID = "example";
+
+      const DEFAULT_COLORS = [0x3498db, 0xf1c40f, 0xe74c3c, 0xe91e63, 0x2ecc71, 0x9b59b6];
+      const MAX_LINE_LEN = 3500;
+      const STORAGE_KEY = "mingsengbot_ctool_projects_v2";
+      const LEGACY_STORAGE_KEY = "mingsengbot_ctool_projects_v1";
+      const THEME_STORAGE_KEY = "mingsengbot_ctool_theme_v1";
+
+      const USER_AVATAR = "https://cdn.discordapp.com/embed/avatars/0.png";
+      const GUILD_TAG_ICON = "https://cdn.discordapp.com/emojis/1532282463806558239.png";
+      const BOT_AVATAR = "https://cdn.discordapp.com/avatars/1401577898338684988/ee7709095c0ff7106cdacb3aa6236ef4.png?size=1024";
+
+      const THEMES = [
+        { id: "light-neutral", label: "Sáng nguyên bản", chrome: "#F4F4F5", dot: "#D4D4D8" },
+        { id: "dark-neutral",  label: "Đêm nguyên bản",  chrome: "#0C0D10", dot: "#2A2F3D" },
+        { id: "light-pink",    label: "Sáng hồng",       chrome: "#FDF2F6", dot: "#DB2777" },
+        { id: "dark-pink",     label: "Đêm hồng",        chrome: "#130C10", dot: "#F472B6" },
+        { id: "light-orange",  label: "Sáng cam",        chrome: "#FDF4EE", dot: "#EA580C" },
+        { id: "dark-orange",   label: "Đêm cam",         chrome: "#130F0C", dot: "#FB923C" },
+        { id: "light-green",   label: "Sáng xanh lá",    chrome: "#F0F9F4", dot: "#059669" },
+        { id: "dark-green",    label: "Đêm xanh lá",     chrome: "#0B120E", dot: "#34D399" },
+        { id: "light-blue",    label: "Sáng xanh dương", chrome: "#F0F5FC", dot: "#2563EB" },
+        { id: "dark-blue",     label: "Đêm xanh dương",  chrome: "#0B101A", dot: "#60A5FA" }
+      ];
+
+      const state = {
+        projects: [],
+        activeUid: null,
+        dcLight: false,
+        collapsedRanges: new Set(),
+        editingLine: null,
+        selectedMoveRangeIdx: 0,
+        dragState: null
+      };
+
+      let confirmResolver = null;
+      let colorHSV = { h: 204, s: 0.76, v: 0.86 };
+
+      const $ = (id) => document.getElementById(id);
+
+      function genUid() {
+        if (typeof crypto !== "undefined" && crypto.randomUUID) {
+          return crypto.randomUUID();
+        }
+        return "p_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8);
+      }
+
+      function randomDefaultColor() {
+        return DEFAULT_COLORS[Math.floor(Math.random() * 4)];
+      }
+
+      function intToHex(num) {
+        const clamped = Math.max(0, Math.min(0xFFFFFF, Number(num) || 0));
+        return "#" + clamped.toString(16).padStart(6, "0").toUpperCase();
+      }
+
+      function hexToInt(str) {
+        const cleaned = String(str || "").trim().replace(/^#|^0x/i, "");
+        if (!/^[0-9a-fA-F]{6}$/.test(cleaned)) return null;
+        return parseInt(cleaned, 16);
+      }
+
+      function createPresetRanges() {
+        return [
+          { min: 0, max: 19.9, lines: [] },
+          { min: 20, max: 39.9, lines: [] },
+          { min: 40, max: 59.9, lines: [] },
+          { min: 60, max: 79.9, lines: [] },
+          { min: 80, max: 100, lines: [] }
+        ];
+      }
+
+      function createNewProject(name, desc, withPresetRanges = true) {
+        return {
+          uid: genUid(),
+          id: FIXED_NUMERIC_ID,
+          custom_id: FIXED_CUSTOM_ID,
+          name: String(name || "Ctool Mới").slice(0, 50),
+          desc: String(desc || "").slice(0, 75),
+          color: randomDefaultColor(),
+          allow_fork: true,
+          allow_contribute: true,
+          ranges: withPresetRanges ? createPresetRanges() : []
+        };
+      }
+
+      function normalizeProject(raw) {
+        return {
+          uid: raw.uid || genUid(),
+          id: FIXED_NUMERIC_ID,
+          custom_id: FIXED_CUSTOM_ID,
+          name: String(raw.name || "Ctool Mới").slice(0, 50),
+          desc: String(raw.desc || "").slice(0, 75),
+          color: typeof raw.color === "number" ? (raw.color & 0xFFFFFF) : randomDefaultColor(),
+          allow_fork: raw.allow_fork !== undefined ? Boolean(raw.allow_fork) : true,
+          allow_contribute: raw.allow_contribute !== undefined ? Boolean(raw.allow_contribute) : true,
+          ranges: Array.isArray(raw.ranges)
+            ? raw.ranges.map((r) => ({
+                min: Number(r.min) || 0,
+                max: Number(r.max) || 0,
+                lines: Array.isArray(r.lines) ? r.lines.map(String) : []
+              }))
+            : []
+        };
+      }
+
+      function getActiveProject() {
+        if (!state.projects.length) return null;
+        return state.projects.find((p) => p.uid === state.activeUid) || state.projects[0];
+      }
+
+      function saveStorage() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            projects: state.projects,
+            activeUid: state.activeUid
+          }));
+        } catch (_) {}
+      }
+
+      function loadStorage() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed.projects)) {
+              state.projects = parsed.projects.map(normalizeProject);
+              state.activeUid = state.projects.some((p) => p.uid === parsed.activeUid)
+                ? parsed.activeUid
+                : (state.projects[0] ? state.projects[0].uid : null);
+              return;
+            }
+          }
+
+          const legacyRaw = localStorage.getItem(LEGACY_STORAGE_KEY);
+          if (legacyRaw) {
+            const legacy = JSON.parse(legacyRaw);
+            if (Array.isArray(legacy.projects)) {
+              const filtered = legacy.projects.filter((p) => !(
+                legacy.projects.length === 1 &&
+                p.name === "🐧 MÁY ĐO ĐỘ ĐẸP TRAI 🐧" &&
+                p.desc === "Đo nhanh chỉ số đẹp trai cực chuẩn cùng MingSengBot!"
+              ));
+              if (filtered.length > 0) {
+                state.projects = filtered.map(normalizeProject);
+                state.activeUid = state.projects[0].uid;
+                saveStorage();
+                return;
+              }
+            }
+          }
+        } catch (_) {}
+
+        state.projects = [];
+        state.activeUid = null;
+      }
+
+      function showToast(msg) {
+        const stack = $("toast-stack");
+        const el = document.createElement("div");
+        el.className = "toast";
+        el.textContent = msg;
+        stack.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = "0";
+          el.style.transition = "opacity 0.2s";
+          setTimeout(() => el.remove(), 220);
+        }, 2300);
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function toTwemojiCodePoint(emojiStr) {
+        const codePoints = [];
+        const hasZWJ = emojiStr.indexOf("\u200D") !== -1;
+        for (const ch of emojiStr) {
+          const cp = ch.codePointAt(0);
+          if (!hasZWJ && cp === 0xFE0F) continue;
+          codePoints.push(cp.toString(16));
+        }
+        return codePoints.join("-");
+      }
+
+      const UNICODE_EMOJI_RE = /(?:\p{Regional_Indicator}{2}|[#*0-9]\uFE0F?\u20E3|\p{Extended_Pictographic}(?:\uFE0F|\p{Emoji_Modifier})?(?:\u200D\p{Extended_Pictographic}(?:\uFE0F|\p{Emoji_Modifier})?)*)/gu;
+
+      function replaceUnicodeEmojisInHtml(html) {
+        return html.replace(/(<[^>]+>)|([^<]+)/g, (match, tag, text) => {
+          if (tag) return tag;
+          return text.replace(UNICODE_EMOJI_RE, (emoji) => {
+            const cp = toTwemojiCodePoint(emoji);
+            if (!cp) return emoji;
+            const cfUrl = `https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/${cp}.svg`;
+            const fbUrl = `https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/${cp}.svg`;
+            return `<img class="d-emoji" draggable="false" alt="${escapeHtml(emoji)}" src="${cfUrl}" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${fbUrl}';}else{this.replaceWith(document.createTextNode(this.alt));}">`;
+          });
+        });
+      }
+
+      function renderDiscordMarkdown(rawText) {
+        if (!rawText) return "";
+        const placeholders = [];
+        const hold = (html, isBlock = false) => {
+          const idx = placeholders.length;
+          placeholders.push({ html, isBlock });
+          return `\uE000PH${idx}\uE001`;
+        };
+
+        let text = String(rawText).replace(/\r\n/g, "\n");
+
+        text = text.replace(/```(?:[a-zA-Z0-9_+-]+\n)?([\s\S]*?)```/g, (_, code) => {
+          const cleaned = code.replace(/^\n/, "").replace(/\n$/, "");
+          return hold(`<code class="d-code-block">${escapeHtml(cleaned)}</code>`, true);
+        });
+
+        text = text.replace(/``([^`\n]+)``|`([^`\n]+)`/g, (_, dbl, sgl) => {
+          const code = dbl !== undefined ? dbl : sgl;
+          return hold(`<code class="d-code-inline">${escapeHtml(code)}</code>`, false);
+        });
+
+        text = escapeHtml(text);
+
+        text = text.replace(/&lt;(a?):([a-zA-Z0-9_]{1,32}):(\d{15,22})&gt;/g, (_, anim, name, id) => {
+          const isAnim = anim === "a";
+          const primary = isAnim
+            ? `https://cdn.discordapp.com/emojis/${id}.gif?size=48&quality=lossless`
+            : `https://cdn.discordapp.com/emojis/${id}.webp?size=48&quality=lossless`;
+          const fallback = `https://cdn.discordapp.com/emojis/${id}.png?size=48`;
+          return hold(`<img class="d-emoji" draggable="false" alt=":${name}:" title=":${name}:" src="${primary}" onerror="if(!this.dataset.f){this.dataset.f='1';this.src='${fallback}';}">`);
+        });
+
+        text = text.replace(/\[([^\]]+)\]\((?:&lt;)?(https?:\/\/[^\s)&]+?)(?:&gt;)?\)/g, (_, label, url) => {
+          return hold(`<a class="d-link" href="${url}" target="_blank" rel="noopener noreferrer">${replaceUnicodeEmojisInHtml(label)}</a>`);
+        });
+
+        text = text.replace(/&lt;@!?(\d{5,22})&gt;/g, () => hold(`<span class="d-mention">@Người dùng</span>`));
+        text = text.replace(/&lt;#(\d{5,22})&gt;/g, () => hold(`<span class="d-mention">#general</span>`));
+        text = text.replace(/(^|\s)(@Người dùng|@everyone|@here)(?=\s|$|[.,!?;:])/g, (_, pre, m) => {
+          return pre + hold(`<span class="d-mention">${m}</span>`);
+        });
+
+        text = text.replace(/(?:&lt;)?(https?:\/\/[^\s<>&"]+)(?:&gt;)?/g, (_, url) => {
+          return hold(`<a class="d-link" href="${url}" target="_blank" rel="noopener noreferrer">${url}</a>`);
+        });
+
+        const rawLines = text.split("\n");
+        const renderedLines = [];
+        let inMultiQuote = false;
+        let multiQuoteBuf = [];
+
+        const flushMultiQuote = () => {
+          if (multiQuoteBuf.length) {
+            renderedLines.push({ html: `<span class="d-quote">${multiQuoteBuf.join("<br>")}</span>`, isBlock: true });
+            multiQuoteBuf = [];
+          }
+          inMultiQuote = false;
+        };
+
+        for (const line of rawLines) {
+          if (inMultiQuote) {
+            multiQuoteBuf.push(line);
+            continue;
+          }
+          if (line.startsWith("&gt;&gt;&gt; ")) {
+            inMultiQuote = true;
+            multiQuoteBuf.push(line.slice(13));
+            continue;
+          }
+          if (line.startsWith("-# ")) {
+            renderedLines.push({ html: `<span class="d-subtext">${line.slice(3)}</span>`, isBlock: true });
+          } else if (line.startsWith("### ")) {
+            renderedLines.push({ html: `<span class="d-h3">${line.slice(4)}</span>`, isBlock: true });
+          } else if (line.startsWith("## ")) {
+            renderedLines.push({ html: `<span class="d-h2">${line.slice(3)}</span>`, isBlock: true });
+          } else if (line.startsWith("# ")) {
+            renderedLines.push({ html: `<span class="d-h1">${line.slice(2)}</span>`, isBlock: true });
+          } else if (line.startsWith("&gt; ")) {
+            renderedLines.push({ html: `<span class="d-quote">${line.slice(5)}</span>`, isBlock: true });
+          } else if (/^[-*]\s+/.test(line)) {
+            renderedLines.push({ html: `<span class="d-list-item">${line.replace(/^[-*]\s+/, "")}</span>`, isBlock: true });
+          } else {
+            const solePh = line.trim().match(/^\uE000PH(\d+)\uE001$/);
+            const isBlockPh = Boolean(solePh && placeholders[Number(solePh[1])].isBlock);
+            renderedLines.push({ html: line, isBlock: isBlockPh });
+          }
+        }
+        flushMultiQuote();
+
+        let joined = "";
+        for (let i = 0; i < renderedLines.length; i++) {
+          joined += renderedLines[i].html;
+          if (i < renderedLines.length - 1) {
+            if (!renderedLines[i].isBlock && !renderedLines[i + 1].isBlock) {
+              joined += "<br>";
+            }
+          }
+        }
+
+        joined = joined.replace(/\*\*\*([\s\S]+?)\*\*\*/g, "<strong><em>$1</em></strong>");
+        joined = joined.replace(/\*\*([\s\S]+?)\*\*/g, "<strong>$1</strong>");
+        joined = joined.replace(/__([\s\S]+?)__/g, "<u>$1</u>");
+        joined = joined.replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g, "<em>$1</em>");
+        joined = joined.replace(/(?<!\w)_([^_\n]+)_(?!\w)/g, "<em>$1</em>");
+        joined = joined.replace(/~~([\s\S]+?)~~/g, "<del>$1</del>");
+        joined = joined.replace(/\|\|([\s\S]+?)\|\|/g, `<span class="d-spoiler" onclick="this.classList.toggle('revealed')">$1</span>`);
+
+        joined = replaceUnicodeEmojisInHtml(joined);
+
+        joined = joined.replace(/\uE000PH(\d+)\uE001/g, (_, i) => placeholders[Number(i)].html);
+        return joined;
+      }
+
+      const CTOOL_MAGIC = [0x89, 0x43, 0x54, 0x1A];
+      const CTOOL_VERSION = 1;
+
+      const CRC32_TABLE = (() => {
+        const tbl = new Uint32Array(256);
+        for (let i = 0; i < 256; i++) {
+          let c = i;
+          for (let k = 0; k < 8; k++) {
+            c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+          }
+          tbl[i] = c >>> 0;
+        }
+        return tbl;
+      })();
+
+      function calcCRC32(bytes) {
+        let crc = 0xFFFFFFFF;
+        for (let i = 0; i < bytes.length; i++) {
+          crc = CRC32_TABLE[(crc ^ bytes[i]) & 0xFF] ^ (crc >>> 8);
+        }
+        return (crc ^ 0xFFFFFFFF) >>> 0;
+      }
+
+      function transformStream(bytes, salt, encrypt) {
+        const out = new Uint8Array(bytes.length);
+        let st = (salt ^ 0x5A3C9E17) >>> 0;
+        if (st === 0) st = 0x13579BDF;
+        for (let i = 0; i < bytes.length; i++) {
+          st = (st ^ ((st << 13) >>> 0)) >>> 0;
+          st = (st ^ (st >>> 17)) >>> 0;
+          st = (st ^ ((st << 5) >>> 0)) >>> 0;
+          const keyByte = ((st & 0xFF) ^ ((i * 31) & 0xFF)) & 0xFF;
+          if (encrypt) {
+            const x = bytes[i] ^ keyByte;
+            out[i] = ((x << 3) | (x >>> 5)) & 0xFF;
+          } else {
+            const x = ((bytes[i] >>> 3) | (bytes[i] << 5)) & 0xFF;
+            out[i] = x ^ keyByte;
+          }
+        }
+        return out;
+      }
+
+      function encodeCToolBinary(project) {
+        const te = new TextEncoder();
+        const chunks = [];
+        const pushU8 = (v) => chunks.push(new Uint8Array([v & 0xFF]));
+        const pushU16 = (v) => chunks.push(new Uint8Array([(v >>> 8) & 0xFF, v & 0xFF]));
+        const pushStr = (s) => {
+          const b = te.encode(String(s || ""));
+          pushU16(b.length);
+          chunks.push(b);
+        };
+
+        const flags = (project.allow_fork ? 1 : 0) | (project.allow_contribute ? 2 : 0);
+        pushU8(flags);
+        const c = project.color & 0xFFFFFF;
+        pushU8((c >>> 16) & 0xFF);
+        pushU8((c >>> 8) & 0xFF);
+        pushU8(c & 0xFF);
+
+        pushStr(project.name.slice(0, 50));
+        pushStr(project.desc.slice(0, 75));
+        pushStr(""); 
+
+        const ranges = project.ranges || [];
+        pushU16(ranges.length);
+        for (const r of ranges) {
+          pushU16(Math.max(0, Math.min(10000, Math.round(Number(r.min) * 100))));
+          pushU16(Math.max(0, Math.min(10000, Math.round(Number(r.max) * 100))));
+          const lines = r.lines || [];
+          pushU16(lines.length);
+          for (const line of lines) {
+            pushStr(String(line).slice(0, MAX_LINE_LEN));
+          }
+        }
+
+        const totalLen = chunks.reduce((acc, a) => acc + a.length, 0);
+        const raw = new Uint8Array(totalLen);
+        let offset = 0;
+        for (const a of chunks) {
+          raw.set(a, offset);
+          offset += a.length;
+        }
+
+        const saltArr = new Uint32Array(1);
+        crypto.getRandomValues(saltArr);
+        const salt = saltArr[0] >>> 0;
+        const crc = calcCRC32(raw);
+        const encrypted = transformStream(raw, salt, true);
+
+        const file = new Uint8Array(17 + encrypted.length);
+        const dv = new DataView(file.buffer);
+        file[0] = CTOOL_MAGIC[0];
+        file[1] = CTOOL_MAGIC[1];
+        file[2] = CTOOL_MAGIC[2];
+        file[3] = CTOOL_MAGIC[3];
+        file[4] = CTOOL_VERSION;
+        dv.setUint32(5, salt, false);
+        dv.setUint32(9, crc, false);
+        dv.setUint32(13, raw.length, false);
+        file.set(encrypted, 17);
+        return file;
+      }
+
+      function decodeCToolBinary(buffer) {
+        const bytes = new Uint8Array(buffer);
+        if (bytes.length < 17) throw new Error("File .ctool quá ngắn hoặc không hợp lệ.");
+        for (let i = 0; i < 4; i++) {
+          if (bytes[i] !== CTOOL_MAGIC[i]) throw new Error("Sai chữ ký định dạng .ctool.");
+        }
+        if (bytes[4] !== CTOOL_VERSION) throw new Error(`Không hỗ trợ phiên bản .ctool v${bytes[4]}.`);
+
+        const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+        const salt = dv.getUint32(5, false);
+        const expectedCrc = dv.getUint32(9, false);
+        const payloadLen = dv.getUint32(13, false);
+
+        if (bytes.length !== 17 + payloadLen) {
+          throw new Error("Kích thước dữ liệu sai lệch — file đã bị hỏng.");
+        }
+
+        const raw = transformStream(bytes.subarray(17), salt, false);
+        const actualCrc = calcCRC32(raw);
+        if (actualCrc !== expectedCrc) {
+          throw new Error("Sai mã toàn vẹn CRC32 — file .ctool đã bị hỏng!");
+        }
+
+        const td = new TextDecoder("utf-8", { fatal: true });
+        let pos = 0;
+        const readU8 = () => {
+          if (pos + 1 > raw.length) throw new Error("Lỗi đọc byte.");
+          return raw[pos++];
+        };
+        const readU16 = () => {
+          if (pos + 2 > raw.length) throw new Error("Lỗi đọc uint16.");
+          const v = (raw[pos] << 8) | raw[pos + 1];
+          pos += 2;
+          return v;
+        };
+        const readStr = () => {
+          const len = readU16();
+          if (pos + len > raw.length) throw new Error("Lỗi đọc chuỗi UTF-8.");
+          const s = td.decode(raw.subarray(pos, pos + len));
+          pos += len;
+          return s;
+        };
+
+        const flags = readU8();
+        const rC = readU8(), gC = readU8(), bC = readU8();
+        const color = (rC << 16) | (gC << 8) | bC;
+        const name = readStr();
+        const desc = readStr();
+        readStr();
+        const rangeCount = readU16();
+        const ranges = [];
+
+        for (let i = 0; i < rangeCount; i++) {
+          const min = readU16() / 100;
+          const max = readU16() / 100;
+          const lineCount = readU16();
+          const lines = [];
+          for (let j = 0; j < lineCount; j++) {
+            lines.push(readStr());
+          }
+          ranges.push({ min, max, lines });
+        }
+
+        return normalizeProject({
+          uid: genUid(),
+          name,
+          desc,
+          color,
+          allow_fork: Boolean(flags & 1),
+          allow_contribute: Boolean(flags & 2),
+          ranges
+        });
+      }
+      function analyzeProject(project) {
+        const statuses = new Uint8Array(1001); 
+        const issues = [];
+        const ranges = project.ranges || [];
+
+        let totalLines = 0;
+        let maxLineFound = 0;
+
+        ranges.forEach((r, idx) => {
+          const mn = Number(r.min);
+          const mx = Number(r.max);
+          const count = (r.lines || []).length;
+          totalLines += count;
+
+          if (Number.isNaN(mn) || Number.isNaN(mx) || mn < 0 || mx > 100 || mn > mx) {
+            issues.push({
+              severity: "err",
+              title: `Mốc #${idx + 1} (${r.min}%–${r.max}%) không hợp lệ`,
+              detail: "Min phải từ 0–100 và nhỏ hơn hoặc bằng Max.",
+              rangeIdx: idx
+            });
+          } else if (count === 0) {
+            issues.push({
+              severity: "warn",
+              title: `Mốc ${mn}% – ${mx}% chưa có câu thoại`,
+              detail: "Quay trúng mốc này sẽ báo lỗi cấu hình.",
+              rangeIdx: idx,
+              action: "add_line"
+            });
+          }
+
+          (r.lines || []).forEach((line, lIdx) => {
+            if (line.length > maxLineFound) maxLineFound = line.length;
+            if (line.length > MAX_LINE_LEN) {
+              issues.push({
+                severity: "err",
+                title: `Câu #${lIdx + 1} (${mn}%–${mx}%) vượt ${MAX_LINE_LEN} ký tự`,
+                detail: "Vượt giới hạn an toàn Discord Embed API (4096 ký tự).",
+                rangeIdx: idx
+              });
+            }
+          });
+        });
+
+        let okPoints = 0;
+        for (let t = 0; t <= 1000; t++) {
+          const val = t / 10;
+          let matched = 0;
+          let hasLine = false;
+          for (const r of ranges) {
+            if (r.min <= r.max && val >= r.min && val <= r.max) {
+              matched++;
+              if (r.lines && r.lines.length > 0) hasLine = true;
+            }
+          }
+          if (matched === 0) {
+            statuses[t] = 0;
+          } else if (!hasLine) {
+            statuses[t] = 1;
+          } else if (matched > 1) {
+            statuses[t] = 3;
+            okPoints++;
+          } else {
+            statuses[t] = 2;
+            okPoints++;
+          }
+        }
+
+        const gaps = [];
+        let start = -1;
+        for (let t = 0; t <= 1001; t++) {
+          const isGap = t <= 1000 && statuses[t] === 0;
+          if (isGap && start === -1) start = t;
+          if (!isGap && start !== -1) {
+            gaps.push({ min: start / 10, max: (t - 1) / 10 });
+            start = -1;
+          }
+        }
+
+        gaps.forEach((g) => {
+          issues.unshift({
+            severity: "err",
+            title: `Thiếu mốc ${g.min}% – ${g.max}%`,
+            detail: "Khoảng % này chưa thuộc khối mốc nào.",
+            action: "fill_gap",
+            gap: g
+          });
+        });
+
+        const segments = [];
+        let segType = statuses[0];
+        let segStart = 0;
+        for (let t = 1; t <= 1001; t++) {
+          const cur = t <= 1000 ? statuses[t] : -1;
+          if (cur !== segType) {
+            segments.push({ type: segType, widthPct: ((t - segStart) / 1001) * 100 });
+            segType = cur;
+            segStart = t;
+          }
+        }
+
+        const coveragePct = Math.round((okPoints / 1001) * 1000) / 10;
+        const apiSafe = project.name.length <= 50 && project.desc.length <= 75 && maxLineFound <= MAX_LINE_LEN;
+
+        return {
+          coveragePct,
+          totalLines,
+          rangeCount: ranges.length,
+          apiSafe,
+          issues,
+          segments,
+          gaps
+        };
+      }
+
+      function hsvToRgb(h, s, v) {
+        const c = v * s;
+        const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+        const m = v - c;
+        let r = 0, g = 0, b = 0;
+        if (h < 60) { r = c; g = x; }
+        else if (h < 120) { r = x; g = c; }
+        else if (h < 180) { g = c; b = x; }
+        else if (h < 240) { g = x; b = c; }
+        else if (h < 300) { r = x; b = c; }
+        else { r = c; b = x; }
+        return {
+          r: Math.round((r + m) * 255),
+          g: Math.round((g + m) * 255),
+          b: Math.round((b + m) * 255)
+        };
+      }
+
+      function rgbToHsv(r, g, b) {
+        r /= 255; g /= 255; b /= 255;
+        const max = Math.max(r, g, b), min = Math.min(r, g, b);
+        const d = max - min;
+        let h = 0;
+        if (d !== 0) {
+          if (max === r) h = 60 * (((g - b) / d) % 6);
+          else if (max === g) h = 60 * ((b - r) / d + 2);
+          else h = 60 * ((r - g) / d + 4);
+        }
+        if (h < 0) h += 360;
+        const s = max === 0 ? 0 : d / max;
+        return { h, s, v: max };
+      }
+
+      function syncColorPickerFromInt(colorInt, updateHexInput = true) {
+        const r = (colorInt >>> 16) & 0xFF;
+        const g = (colorInt >>> 8) & 0xFF;
+        const b = colorInt & 0xFF;
+        colorHSV = rgbToHsv(r, g, b);
+        renderColorPickerUI(colorInt, updateHexInput);
+      }
+
+      function renderColorPickerUI(colorInt, updateHexInput = true) {
+        const hex = intToHex(colorInt);
+        const pureHueRgb = hsvToRgb(colorHSV.h, 1, 1);
+        $("sv-square").style.backgroundColor = `rgb(${pureHueRgb.r},${pureHueRgb.g},${pureHueRgb.b})`;
+        $("sv-cursor").style.left = `${colorHSV.s * 100}%`;
+        $("sv-cursor").style.top = `${(1 - colorHSV.v) * 100}%`;
+        $("hue-cursor").style.left = `${(colorHSV.h / 360) * 100}%`;
+        $("color-preview-chip").style.backgroundColor = hex;
+        $("embed-color-hex-label").textContent = hex;
+        if (updateHexInput) $("inp-hex").value = hex;
+
+        $("line-mini-preview").style.borderLeftColor = hex;
+      }
+
+      function applyColorFromHSV() {
+        const proj = getActiveProject();
+        if (!proj) return;
+        const rgb = hsvToRgb(colorHSV.h, colorHSV.s, colorHSV.v);
+        const colorInt = (rgb.r << 16) | (rgb.g << 8) | rgb.b;
+        proj.color = colorInt;
+        saveStorage();
+        renderColorPickerUI(colorInt, true);
+      }
+
+      function bindColorPickerEvents() {
+        const sv = $("sv-square");
+        const hue = $("hue-slider");
+
+        const handleSV = (e) => {
+          const rect = sv.getBoundingClientRect();
+          colorHSV.s = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+          colorHSV.v = 1 - Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+          applyColorFromHSV();
+        };
+
+        const handleHue = (e) => {
+          const rect = hue.getBoundingClientRect();
+          colorHSV.h = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width)) * 360;
+          applyColorFromHSV();
+        };
+
+        sv.addEventListener("pointerdown", (e) => {
+          sv.setPointerCapture(e.pointerId);
+          handleSV(e);
+          const onMove = (ev) => handleSV(ev);
+          const onUp = () => {
+            sv.removeEventListener("pointermove", onMove);
+            sv.removeEventListener("pointerup", onUp);
+          };
+          sv.addEventListener("pointermove", onMove);
+          sv.addEventListener("pointerup", onUp);
+        });
+
+        hue.addEventListener("pointerdown", (e) => {
+          hue.setPointerCapture(e.pointerId);
+          handleHue(e);
+          const onMove = (ev) => handleHue(ev);
+          const onUp = () => {
+            hue.removeEventListener("pointermove", onMove);
+            hue.removeEventListener("pointerup", onUp);
+          };
+          hue.addEventListener("pointermove", onMove);
+          hue.addEventListener("pointerup", onUp);
+        });
+
+        $("inp-hex").addEventListener("input", (e) => {
+          const proj = getActiveProject();
+          if (!proj) return;
+          const parsed = hexToInt(e.target.value);
+          if (parsed !== null) {
+            proj.color = parsed;
+            saveStorage();
+            syncColorPickerFromInt(parsed, false);
+          }
+        });
+
+        const presetsWrap = $("color-presets");
+        presetsWrap.innerHTML = "";
+        DEFAULT_COLORS.forEach((c) => {
+          const hex = intToHex(c);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "color-preset-btn";
+          btn.style.background = hex;
+          btn.title = hex;
+          btn.addEventListener("click", () => {
+            const proj = getActiveProject();
+            if (!proj) return;
+            proj.color = c;
+            saveStorage();
+            syncColorPickerFromInt(c, true);
+          });
+          presetsWrap.appendChild(btn);
+        });
+      }
+
+      function applyTheme(themeId) {
+        const theme = THEMES.find((t) => t.id === themeId) || THEMES[1];
+        document.documentElement.setAttribute("data-theme", theme.id);
+        $("meta-theme-color").setAttribute("content", theme.chrome);
+        document.documentElement.style.backgroundColor = theme.chrome;
+        document.body.style.backgroundColor = theme.chrome;
+        try { localStorage.setItem(THEME_STORAGE_KEY, theme.id); } catch (_) {}
+        renderThemeMenu(theme.id);
+      }
+
+      function renderThemeMenu(activeId) {
+        const grid = $("theme-grid");
+        grid.innerHTML = "";
+        THEMES.forEach((t) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "dropdown-item" + (t.id === activeId ? " active" : "");
+          btn.innerHTML = `<span class="dropdown-item-left"><span class="theme-swatch-dot" style="background:${t.dot}"></span><span class="dropdown-item-text">${t.label}</span></span>`;
+          btn.addEventListener("click", () => {
+            applyTheme(t.id);
+            $("theme-dropdown").classList.remove("open");
+          });
+          grid.appendChild(btn);
+        });
+      }
+
+      function renderProjectDropdown() {
+        const proj = getActiveProject();
+        const trigger = $("btn-project-menu");
+        const label = $("active-project-label");
+
+        if (proj) {
+          label.textContent = proj.name || "Chưa đặt tên";
+          trigger.classList.remove("is-empty");
+        } else {
+          label.textContent = "Chưa chọn dự án";
+          trigger.classList.add("is-empty");
+        }
+
+        $("btn-duplicate-project").disabled = !proj;
+        $("btn-delete-project").disabled = !proj;
+        $("btn-export-ctool").disabled = !proj;
+        $("btn-top-coverage").style.display = proj ? "" : "none";
+
+        const wrap = $("project-list-container");
+        wrap.innerHTML = "";
+
+        if (!state.projects.length) {
+          wrap.innerHTML = `<div class="dropdown-empty">Chưa có dự án nào</div>`;
+          return;
+        }
+
+        state.projects.forEach((p) => {
+          const totalLines = p.ranges.reduce((s, r) => s + r.lines.length, 0);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "dropdown-item" + (proj && p.uid === proj.uid ? " active" : "");
+          btn.innerHTML = `
+            <span class="dropdown-item-left">
+              <span class="dropdown-item-text">${escapeHtml(p.name || "Chưa đặt tên")}</span>
+            </span>
+            <span class="dropdown-meta">${p.ranges.length}m · ${totalLines}c</span>
+          `;
+          btn.addEventListener("click", () => {
+            state.activeUid = p.uid;
+            state.collapsedRanges.clear();
+            saveStorage();
+            $("project-dropdown").classList.remove("open");
+            renderAll();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function renderSettings() {
+        const p = getActiveProject();
+        if (!p) return;
+        $("inp-name").value = p.name;
+        $("inp-desc").value = p.desc;
+        $("cnt-name").textContent = `${p.name.length}/50`;
+        $("cnt-desc").textContent = `${p.desc.length}/75`;
+        $("toggle-fork").setAttribute("aria-checked", String(!!p.allow_fork));
+        $("toggle-contribute").setAttribute("aria-checked", String(!!p.allow_contribute));
+        syncColorPickerFromInt(p.color, true);
+      }
+
+      function renderDebug() {
+        const p = getActiveProject();
+        if (!p) return;
+        const analysis = analyzeProject(p);
+
+        $("stat-coverage").textContent = `${analysis.coveragePct}%`;
+        $("stat-lines").textContent = String(analysis.totalLines);
+        $("stat-ranges").textContent = String(analysis.rangeCount);
+        $("stat-api").textContent = analysis.apiSafe ? "Hợp lệ" : "Vượt giới hạn";
+        $("stat-api").style.color = analysis.apiSafe ? "var(--success)" : "var(--danger)";
+
+        const bar = $("coverage-bar");
+        bar.innerHTML = "";
+        const clsMap = { 0: "gap", 1: "empty", 2: "ok", 3: "overlap" };
+        analysis.segments.forEach((seg) => {
+          const div = document.createElement("div");
+          div.className = `cov-seg ${clsMap[seg.type]}`;
+          div.style.width = `${seg.widthPct}%`;
+          bar.appendChild(div);
+        });
+
+        const hasErr = analysis.issues.some((i) => i.severity === "err");
+        const hasWarn = analysis.issues.some((i) => i.severity === "warn");
+
+        const topDot = $("top-cov-dot");
+        topDot.className = "status-dot " + (hasErr ? "err" : hasWarn ? "warn" : "ok");
+        $("top-cov-text").textContent = hasErr || hasWarn
+          ? `${analysis.coveragePct}% · ${analysis.issues.length} lỗi`
+          : "100% Sẵn sàng";
+
+        const badge = $("debug-tab-badge");
+        badge.className = "debug-tag " + (hasErr ? "err" : hasWarn ? "warn" : "ok");
+        badge.textContent = analysis.issues.length === 0 ? "OK" : String(analysis.issues.length);
+
+        const mobileDot = $("mobile-debug-dot");
+        mobileDot.className = "mobile-tab-dot" + (hasErr ? " err" : hasWarn ? " warn" : "");
+
+        $("debug-issue-count").textContent = `${analysis.issues.length} vấn đề`;
+        $("debug-bulk-wrap").style.display = analysis.gaps.length > 1 ? "block" : "none";
+
+        const list = $("debug-list");
+        list.innerHTML = "";
+
+        if (analysis.issues.length === 0) {
+          list.innerHTML = `
+            <div class="debug-row">
+              <div class="debug-row-main">
+                <div class="debug-row-title">
+                  <span class="debug-tag ok">OK</span>
+                  <span style="color:var(--text-secondary);">Phủ kín 0.0% — 100.0%, mọi mốc đều có thoại và chuẩn Discord API.</span>
+                </div>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        analysis.issues.forEach((iss) => {
+          const row = document.createElement("div");
+          row.className = "debug-row";
+          const left = document.createElement("div");
+          left.className = "debug-row-main";
+          left.innerHTML = `
+            <div class="debug-row-title">
+              <span class="debug-tag ${iss.severity}">${iss.severity === "err" ? "LỖI" : "THIẾU"}</span>
+              <strong style="font-size:12px;font-weight:600;color:var(--text-primary);">${escapeHtml(iss.title)}</strong>
+            </div>
+            <div style="font-size:11.5px;color:var(--text-muted);line-height:1.4;">${escapeHtml(iss.detail)}</div>
+          `;
+          row.appendChild(left);
+
+          if (iss.action === "fill_gap") {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "btn btn-sm btn-subtle";
+            btn.textContent = "+ Bù mốc";
+            btn.addEventListener("click", () => {
+              p.ranges.push({ min: iss.gap.min, max: iss.gap.max, lines: [] });
+              p.ranges.sort((a, b) => a.min - b.min);
+              saveStorage();
+              renderBlocks();
+              renderDebug();
+              renderProjectDropdown();
+              showToast(`Đã tạo mốc ${iss.gap.min}% – ${iss.gap.max}%`);
+            });
+            row.appendChild(btn);
+          } else if (iss.action === "add_line") {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "btn btn-sm btn-subtle";
+            btn.textContent = "+ Thoại";
+            btn.addEventListener("click", () => openLineEditorModal(iss.rangeIdx, -1));
+            row.appendChild(btn);
+          }
+          list.appendChild(row);
+        });
+      }
+
+      function renderBlocks() {
+        const p = getActiveProject();
+        if (!p) return;
+        const canvas = $("blocks-canvas");
+        canvas.innerHTML = "";
+
+        if (p.ranges.length === 0) {
+          canvas.innerHTML = `
+            <div class="canvas-empty">
+              <div class="canvas-empty-title">Chưa có mốc phần trăm nào</div>
+              <div class="canvas-empty-desc">Tạo mốc đầu tiên để bắt đầu thêm các câu thoại tương ứng với kết quả đo.</div>
+              <div class="canvas-empty-actions">
+                <button class="btn btn-subtle" type="button" id="btn-empty-add-one">+ Mốc 0% – 100%</button>
+                <button class="btn" type="button" id="btn-empty-add-five">Chia sẵn 5 mốc (20%)</button>
+              </div>
+            </div>
+          `;
+          $("btn-empty-add-one").addEventListener("click", () => {
+            p.ranges.push({ min: 0, max: 100, lines: [] });
+            saveStorage();
+            renderBlocks();
+            renderDebug();
+            renderProjectDropdown();
+          });
+          $("btn-empty-add-five").addEventListener("click", () => {
+            p.ranges.push(...createPresetRanges());
+            saveStorage();
+            renderBlocks();
+            renderDebug();
+            renderProjectDropdown();
+            showToast("Đã chia sẵn 5 mốc từ 0% đến 100%");
+          });
+          return;
+        }
+
+        p.ranges.forEach((range, rIdx) => {
+          const isInvalid = Number.isNaN(range.min) || Number.isNaN(range.max) || range.min < 0 || range.max > 100 || range.min > range.max;
+          const isEmpty = range.lines.length === 0;
+          const isCollapsed = state.collapsedRanges.has(rIdx);
+
+          const block = document.createElement("div");
+          block.className = "range-block"
+            + (isInvalid ? " has-error" : isEmpty ? " has-empty" : "")
+            + (isCollapsed ? " collapsed" : "");
+          block.dataset.rangeIdx = String(rIdx);
+          block.draggable = true;
+
+          block.addEventListener("dragstart", (e) => {
+            if (e.target !== block) return;
+            state.dragState = { type: "range", rangeIdx: rIdx };
+            block.classList.add("dragging");
+            e.dataTransfer.effectAllowed = "move";
+            e.dataTransfer.setData("text/plain", `range:${rIdx}`);
+          });
+          block.addEventListener("dragend", () => {
+            block.classList.remove("dragging");
+            clearDragHighlights();
+            state.dragState = null;
+          });
+          block.addEventListener("dragover", (e) => {
+            if (!state.dragState) return;
+            e.preventDefault();
+            if (state.dragState.type === "range" && state.dragState.rangeIdx !== rIdx) {
+              const rect = block.getBoundingClientRect();
+              const above = e.clientY < rect.top + rect.height / 2;
+              block.classList.toggle("drop-above", above);
+              block.classList.toggle("drop-below", !above);
+            } else if (state.dragState.type === "line") {
+              block.classList.add("line-drop-active");
+            }
+          });
+          block.addEventListener("dragleave", (e) => {
+            if (!block.contains(e.relatedTarget)) {
+              block.classList.remove("drop-above", "drop-below", "line-drop-active");
+            }
+          });
+          block.addEventListener("drop", (e) => {
+            e.preventDefault();
+            if (!state.dragState) return;
+            if (state.dragState.type === "range") {
+              const from = state.dragState.rangeIdx;
+              if (from !== rIdx) {
+                const rect = block.getBoundingClientRect();
+                const above = e.clientY < rect.top + rect.height / 2;
+                const [moved] = p.ranges.splice(from, 1);
+                let target = rIdx;
+                if (from < rIdx) target--;
+                if (!above) target++;
+                p.ranges.splice(target, 0, moved);
+                saveStorage();
+                renderBlocks();
+                renderDebug();
+              }
+            } else if (state.dragState.type === "line") {
+              const { rangeIdx: srcR, lineIdx: srcL } = state.dragState;
+              if (srcR !== rIdx) {
+                const [movedLine] = p.ranges[srcR].lines.splice(srcL, 1);
+                p.ranges[rIdx].lines.push(movedLine);
+                saveStorage();
+                renderBlocks();
+                renderDebug();
+                showToast(`Đã chuyển câu thoại sang mốc ${range.min}% – ${range.max}%`);
+              }
+            }
+            clearDragHighlights();
+            state.dragState = null;
+          });
+
+          const head = document.createElement("div");
+          head.className = "range-head";
+
+          const headLeft = document.createElement("div");
+          headLeft.className = "range-head-left";
+          headLeft.innerHTML = `
+            <span class="drag-grip" title="Kéo thả để đổi vị trí mốc">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.8"/><circle cx="15" cy="6" r="1.8"/><circle cx="9" cy="12" r="1.8"/><circle cx="15" cy="12" r="1.8"/><circle cx="9" cy="18" r="1.8"/><circle cx="15" cy="18" r="1.8"/></svg>
+            </span>
+            <div class="range-pill">
+              <input class="range-num-input" data-field="min" type="number" step="0.1" min="0" max="100" value="${range.min}" aria-label="Min %" />
+              <span class="range-sep">%–</span>
+              <input class="range-num-input" data-field="max" type="number" step="0.1" min="0" max="100" value="${range.max}" aria-label="Max %" />
+              <span class="range-sep">%</span>
+            </div>
+            <span class="range-meta-badge ${isInvalid ? "err" : isEmpty ? "empty" : ""}">
+              ${isInvalid ? "Lỗi" : isEmpty ? "0 thoại" : `${range.lines.length} thoại`}
+            </span>
+          `;
+
+          headLeft.querySelectorAll(".range-num-input").forEach((inp) => {
+            inp.addEventListener("mousedown", (e) => e.stopPropagation());
+            inp.addEventListener("change", () => {
+              const v = parseFloat(inp.value);
+              if (!Number.isNaN(v)) {
+                range[inp.dataset.field] = Math.round(Math.max(0, Math.min(100, v)) * 100) / 100;
+                saveStorage();
+                renderBlocks();
+                renderDebug();
+              }
+            });
+          });
+
+          const headActions = document.createElement("div");
+          headActions.className = "range-head-actions";
+          headActions.innerHTML = `
+            <button class="btn btn-ghost btn-sm btn-icon" data-act="toggle" type="button" title="${isCollapsed ? "Mở rộng" : "Thu gọn"}" aria-label="Thu gọn hoặc mở rộng">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${isCollapsed ? '<path d="m9 18 6-6-6-6"/>' : '<path d="m6 9 6 6 6-6"/>'}</svg>
+            </button>
+            <button class="btn btn-ghost btn-sm" data-act="add-line" type="button" title="Thêm câu thoại">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+              <span class="hide-xs">Thoại</span>
+            </button>
+            <button class="btn btn-danger-ghost btn-sm btn-icon" data-act="del-range" type="button" title="Xóa mốc này" aria-label="Xóa mốc">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+          `;
+
+          headActions.querySelector("[data-act='toggle']").addEventListener("click", () => {
+            if (state.collapsedRanges.has(rIdx)) state.collapsedRanges.delete(rIdx);
+            else state.collapsedRanges.add(rIdx);
+            renderBlocks();
+          });
+          headActions.querySelector("[data-act='add-line']").addEventListener("click", () => {
+            state.collapsedRanges.delete(rIdx);
+            openLineEditorModal(rIdx, -1);
+          });
+          headActions.querySelector("[data-act='del-range']").addEventListener("click", async () => {
+            const ok = await showConfirmDialog({
+              title: "Xóa mốc phần trăm",
+              message: `Bạn có chắc muốn xóa mốc ${range.min}% – ${range.max}% cùng toàn bộ ${range.lines.length} câu thoại bên trong? Thao tác này không thể hoàn tác.`,
+              confirmText: "Xóa mốc",
+              danger: true
+            });
+            if (ok) {
+              p.ranges.splice(rIdx, 1);
+              state.collapsedRanges.clear();
+              saveStorage();
+              renderBlocks();
+              renderDebug();
+              renderProjectDropdown();
+              showToast(`Đã xóa mốc ${range.min}% – ${range.max}%`);
+            }
+          });
+
+          head.appendChild(headLeft);
+          head.appendChild(headActions);
+          block.appendChild(head);
+
+          const body = document.createElement("div");
+          body.className = "range-body";
+
+          const stack = document.createElement("div");
+          stack.className = "line-stack";
+
+          if (range.lines.length === 0) {
+            const emptyBtn = document.createElement("button");
+            emptyBtn.type = "button";
+            emptyBtn.className = "empty-range-cta";
+            emptyBtn.innerHTML = `
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+              <span>Chưa có câu thoại — nhấn để thêm mới</span>
+            `;
+            emptyBtn.addEventListener("click", () => openLineEditorModal(rIdx, -1));
+            stack.appendChild(emptyBtn);
+          } else {
+            range.lines.forEach((lineText, lIdx) => {
+              const row = document.createElement("div");
+              row.className = "line-row";
+              row.draggable = true;
+
+              const over = lineText.length > MAX_LINE_LEN;
+              row.innerHTML = `
+                <span class="drag-grip" title="Kéo thả sắp xếp hoặc chuyển mốc">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.8"/><circle cx="15" cy="6" r="1.8"/><circle cx="9" cy="12" r="1.8"/><circle cx="15" cy="12" r="1.8"/><circle cx="9" cy="18" r="1.8"/><circle cx="15" cy="18" r="1.8"/></svg>
+                </span>
+                <span class="line-index">#${lIdx + 1}</span>
+                <div class="line-content-preview">${renderDiscordMarkdown(lineText)}</div>
+                <div class="line-meta">
+                  <span class="line-len ${over ? "over" : ""}">${lineText.length}</span>
+                  <button class="btn btn-ghost btn-icon btn-sm" data-act="test-line" type="button" title="Test câu này trên Discord" aria-label="Test trên Discord">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                  </button>
+                </div>
+              `;
+
+              row.addEventListener("click", (e) => {
+                if (e.target.closest("button")) return;
+                openLineEditorModal(rIdx, lIdx);
+              });
+
+              row.querySelector("[data-act='test-line']").addEventListener("click", (e) => {
+                e.stopPropagation();
+                const mid = Math.round(((range.min + range.max) / 2) * 10) / 10;
+                $("dc-cmd-token").value = String(mid);
+                runDiscordSimulation(mid, lineText);
+                if (window.innerWidth <= 1080) switchMobileTab("preview");
+              });
+
+              row.addEventListener("dragstart", (e) => {
+                e.stopPropagation();
+                state.dragState = { type: "line", rangeIdx: rIdx, lineIdx: lIdx };
+                row.classList.add("dragging");
+                e.dataTransfer.effectAllowed = "move";
+                e.dataTransfer.setData("text/plain", `line:${rIdx}:${lIdx}`);
+              });
+              row.addEventListener("dragend", () => {
+                row.classList.remove("dragging");
+                clearDragHighlights();
+                state.dragState = null;
+              });
+              row.addEventListener("dragover", (e) => {
+                if (!state.dragState || state.dragState.type !== "line") return;
+                e.preventDefault();
+                e.stopPropagation();
+                const rect = row.getBoundingClientRect();
+                const before = e.clientY < rect.top + rect.height / 2;
+                row.classList.toggle("drop-before", before);
+                row.classList.toggle("drop-after", !before);
+              });
+              row.addEventListener("dragleave", () => {
+                row.classList.remove("drop-before", "drop-after");
+              });
+              row.addEventListener("drop", (e) => {
+                if (!state.dragState || state.dragState.type !== "line") return;
+                e.preventDefault();
+                e.stopPropagation();
+                const { rangeIdx: srcR, lineIdx: srcL } = state.dragState;
+                if (srcR === rIdx && srcL === lIdx) return;
+
+                const rect = row.getBoundingClientRect();
+                const before = e.clientY < rect.top + rect.height / 2;
+                const [moved] = p.ranges[srcR].lines.splice(srcL, 1);
+                let targetIdx = lIdx;
+                if (srcR === rIdx && srcL < lIdx) targetIdx--;
+                if (!before) targetIdx++;
+                p.ranges[rIdx].lines.splice(targetIdx, 0, moved);
+
+                saveStorage();
+                renderBlocks();
+                renderDebug();
+                clearDragHighlights();
+                state.dragState = null;
+              });
+
+              stack.appendChild(row);
+            });
+          }
+
+          body.appendChild(stack);
+          block.appendChild(body);
+          canvas.appendChild(block);
+        });
+      }
+
+      function clearDragHighlights() {
+        document.querySelectorAll(".drop-above,.drop-below,.drop-before,.drop-after,.line-drop-active").forEach((el) => {
+          el.classList.remove("drop-above", "drop-below", "drop-before", "drop-after", "line-drop-active");
+        });
+      }
+
+      function showConfirmDialog({ title = "Xác nhận", message = "", confirmText = "Xác nhận", cancelText = "Hủy", danger = true } = {}) {
+        return new Promise((resolve) => {
+          if (confirmResolver) confirmResolver(false);
+          confirmResolver = resolve;
+
+          $("confirm-modal-title").textContent = title;
+          $("confirm-modal-message").textContent = message;
+          $("btn-confirm-cancel").textContent = cancelText;
+          const okBtn = $("btn-confirm-ok");
+          okBtn.textContent = confirmText;
+          okBtn.className = "btn " + (danger ? "btn-danger-solid" : "btn-primary");
+
+          $("modal-confirm").classList.add("open");
+          setTimeout(() => okBtn.focus(), 20);
+        });
+      }
+
+      function resolveConfirmDialog(result) {
+        $("modal-confirm").classList.remove("open");
+        if (confirmResolver) {
+          const fn = confirmResolver;
+          confirmResolver = null;
+          fn(result);
+        }
+      }
+
+      function closeLineMoveSelect() {
+        const wrap = $("line-move-select");
+        wrap.classList.remove("open");
+        $("line-move-trigger").setAttribute("aria-expanded", "false");
+      }
+
+      function renderLineMoveSelect(ranges, selectedIdx) {
+        state.selectedMoveRangeIdx = selectedIdx;
+        const selRange = ranges[selectedIdx] || ranges[0];
+        $("line-move-label").textContent = selRange
+          ? `Mốc ${selRange.min}% – ${selRange.max}% (${selRange.lines.length} thoại)`
+          : "Chọn mốc %";
+
+        const menu = $("line-move-menu");
+        menu.innerHTML = "";
+        ranges.forEach((r, idx) => {
+          const opt = document.createElement("button");
+          opt.type = "button";
+          opt.className = "custom-select-option" + (idx === selectedIdx ? " selected" : "");
+          opt.setAttribute("role", "option");
+          opt.setAttribute("aria-selected", String(idx === selectedIdx));
+          opt.innerHTML = `
+            <span class="mono">Mốc ${r.min}% – ${r.max}%</span>
+            <span class="custom-select-opt-meta">${r.lines.length} thoại</span>
+          `;
+          opt.addEventListener("click", () => {
+            renderLineMoveSelect(ranges, idx);
+            closeLineMoveSelect();
+          });
+          menu.appendChild(opt);
+        });
+      }
+
+      function openLineEditorModal(rangeIdx, lineIdx) {
+        const p = getActiveProject();
+        if (!p) return;
+        const range = p.ranges[rangeIdx];
+        if (!range) return;
+
+        state.editingLine = { rangeIdx, lineIdx };
+        const isNew = lineIdx === -1;
+        const currentText = isNew ? "" : range.lines[lineIdx];
+
+        $("line-modal-title").textContent = isNew
+          ? `Thêm câu thoại (${range.min}% – ${range.max}%)`
+          : `Câu thoại #${lineIdx + 1} (${range.min}% – ${range.max}%)`;
+
+        const ta = $("line-editor-textarea");
+        ta.value = currentText;
+        $("btn-delete-line-modal").style.visibility = isNew ? "hidden" : "visible";
+        $("line-reorder-btns").style.display = isNew ? "none" : "flex";
+        $("btn-line-move-up").disabled = isNew || lineIdx === 0;
+        $("btn-line-move-down").disabled = isNew || lineIdx >= range.lines.length - 1;
+
+        closeLineMoveSelect();
+        renderLineMoveSelect(p.ranges, rangeIdx);
+
+        updateLineModalPreview();
+        $("modal-line-editor").classList.add("open");
+        setTimeout(() => ta.focus(), 30);
+      }
+
+      function updateLineModalPreview() {
+        const p = getActiveProject();
+        if (!p) return;
+        const val = $("line-editor-textarea").value;
+        const cnt = $("line-editor-count");
+        cnt.textContent = `${val.length}/${MAX_LINE_LEN}`;
+        cnt.classList.toggle("over", val.length > MAX_LINE_LEN);
+
+        const embedLen = 64 + val.length;
+        $("line-api-hint").textContent = embedLen <= 4096
+          ? `Embed ${embedLen}/4096`
+          : `Vượt giới hạn (${embedLen}/4096)`;
+        $("line-api-hint").style.color = embedLen <= 4096 ? "var(--text-muted)" : "var(--danger)";
+
+        const box = $("line-mini-preview");
+        box.classList.toggle("dc-light", state.dcLight);
+        box.style.borderLeftColor = intToHex(p.color);
+        box.innerHTML = val.trim()
+          ? renderDiscordMarkdown(val)
+          : `<span style="color:var(--dc-muted);font-style:italic;">Nội dung hiển thị trong Embed sẽ xuất hiện tại đây...</span>`;
+      }
+
+      function closeLineEditorModal() {
+        closeLineMoveSelect();
+        $("modal-line-editor").classList.remove("open");
+        state.editingLine = null;
+      }
+
+      function formatDiscordTime(date = new Date()) {
+        const hh = String(date.getHours()).padStart(2, "0");
+        const mm = String(date.getMinutes()).padStart(2, "0");
+        return `Hôm nay lúc ${hh}:${mm}`;
+      }
+
+      function parseAndSanitizeCommandToken(rawStr) {
+        const trimmed = String(rawStr || "").trim();
+        if (!trimmed || trimmed.toLowerCase() === "random") {
+          return { display: "random", percent: Math.round(Math.random() * 1000) / 10, wasSanitized: false };
+        }
+
+        const rangeMatch = trimmed.match(/^(\d+(?:\.\d+)?)\s*-\s*(\d+(?:\.\d+)?)$/);
+        if (rangeMatch) {
+          const a = parseFloat(rangeMatch[1]);
+          const b = parseFloat(rangeMatch[2]);
+          if (a >= 0 && b <= 100 && a <= b) {
+            const rolled = Math.round((a + Math.random() * (b - a)) * 10) / 10;
+            return { display: `${a}-${b}`, percent: rolled, wasSanitized: false };
+          }
+        }
+
+        if (/^\d+(?:\.\d+)?$/.test(trimmed)) {
+          const v = parseFloat(trimmed);
+          if (v >= 0 && v <= 100) {
+            return { display: trimmed, percent: v, wasSanitized: false };
+          }
+        }
+
+        return { display: "random", percent: Math.round(Math.random() * 1000) / 10, wasSanitized: true };
+      }
+
+      function appendEphemeralMessage(contentHtml, embedHtml = "") {
+        const feed = $("dc-messages");
+        const msg = document.createElement("div");
+        msg.className = "dc-msg ephemeral";
+        msg.innerHTML = `
+          <img class="dc-avatar" src="${BOT_AVATAR}" alt="MingSengBot" />
+          <div class="dc-msg-body">
+            <div class="dc-msg-head">
+              <span class="dc-username">MingSengBot</span>
+              <span class="dc-app-badge">
+                <svg viewBox="0 0 16 16" fill="none"><path d="M12.2 4.8L6.6 10.4L3.8 7.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>APP</span>
+              </span>
+              <span class="dc-timestamp">${formatDiscordTime()}</span>
+            </div>
+            ${contentHtml ? `<div class="dc-text">${contentHtml}</div>` : ""}
+            ${embedHtml}
+            <div class="dc-ephemeral-note">
+              <span>Chỉ bạn mới thấy tin nhắn này •</span>
+              <button class="dc-ephemeral-dismiss" type="button">Bỏ qua tin nhắn</button>
+            </div>
+          </div>
+        `;
+        msg.querySelector(".dc-ephemeral-dismiss").addEventListener("click", () => msg.remove());
+        feed.appendChild(msg);
+        feed.scrollTop = feed.scrollHeight;
+      }
+
+      function runDiscordSimulation(forcedPercent = null, forcedLine = null) {
+        const proj = getActiveProject();
+        if (!proj) return;
+
+        const tokenInput = $("dc-cmd-token");
+        const parsed = forcedPercent !== null
+          ? { display: String(forcedPercent), percent: forcedPercent, wasSanitized: false }
+          : parseAndSanitizeCommandToken(tokenInput.value);
+
+        tokenInput.value = parsed.display;
+        if (parsed.wasSanitized) {
+          showToast("Giá trị không hợp lệ — đã tự đặt lại về random");
+        }
+
+        const nowLabel = formatDiscordTime();
+        const feed = $("dc-messages");
+
+        const userMsg = document.createElement("div");
+        userMsg.className = "dc-msg";
+        userMsg.innerHTML = `
+          <img class="dc-avatar" src="${USER_AVATAR}" alt="Người dùng" />
+          <div class="dc-msg-body">
+            <div class="dc-msg-head">
+              <span class="dc-username">Người dùng</span>
+              <span class="dc-guild-tag" title="Guild Tag">
+                <img src="${GUILD_TAG_ICON}" alt=":3c" />
+                <span>:3c</span>
+              </span>
+              <span class="dc-timestamp">${nowLabel}</span>
+            </div>
+            <div class="dc-text">${escapeHtml(`sctool [local]&[${parsed.display}%]`)}</div>
+          </div>
+        `;
+        feed.appendChild(userMsg);
+
+        const percent = parsed.percent;
+        let resultText = forcedLine;
+        if (resultText === null) {
+          const candidates = [];
+          for (const r of proj.ranges) {
+            if (r.min <= percent && percent <= r.max) {
+              candidates.push(...r.lines);
+            }
+          }
+          resultText = candidates.length > 0
+            ? candidates[Math.floor(Math.random() * candidates.length)]
+            : "Lỗi config (chưa có câu thoại cho khoảng % này).";
+        }
+
+        const embedColorHex = intToHex(proj.color);
+        const embedTitle = proj.name || "Ctool";
+        const footerText = `${FIXED_CUSTOM_ID} | ${FIXED_NUMERIC_ID} | by username`;
+
+        const botMsg = document.createElement("div");
+        botMsg.className = "dc-msg";
+        botMsg.innerHTML = `
+          <img class="dc-avatar" src="${BOT_AVATAR}" alt="MingSengBot" />
+          <div class="dc-msg-body">
+            <div class="dc-msg-head">
+              <span class="dc-username">MingSengBot</span>
+              <span class="dc-app-badge" title="Verified App">
+                <svg viewBox="0 0 16 16" fill="none"><path d="M12.2 4.8L6.6 10.4L3.8 7.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>APP</span>
+              </span>
+              <span class="dc-timestamp">${nowLabel}</span>
+            </div>
+            <div class="dc-embed" style="border-left-color:${embedColorHex};">
+              <div class="dc-embed-title">${renderDiscordMarkdown(embedTitle)}</div>
+              <div class="dc-embed-desc">
+                <div>Đối tượng: <span class="d-mention">@Người dùng</span></div>
+                <div style="height:8px;"></div>
+                <div>Kết quả đo được là: <strong>${percent}%</strong></div>
+                <div style="height:8px;"></div>
+                <div>${renderDiscordMarkdown(resultText)}</div>
+              </div>
+              <div class="dc-embed-footer">${escapeHtml(footerText)}</div>
+            </div>
+            <div class="dc-components">
+              <button class="dc-btn" data-dc-act="info" type="button" title="Thông tin">${replaceUnicodeEmojisInHtml("ℹ️")}</button>
+              <button class="dc-btn" data-dc-act="contribute" type="button" title="Gửi đóng góp">${replaceUnicodeEmojisInHtml("📩")}</button>
+              <button class="dc-btn" data-dc-act="fork" type="button" title="Fork Tool">${replaceUnicodeEmojisInHtml("🏷️")}</button>
+              <button class="dc-btn danger" data-dc-act="report" type="button" title="Báo cáo">${replaceUnicodeEmojisInHtml("⚠️")}</button>
+            </div>
+          </div>
+        `;
+
+        botMsg.querySelector("[data-dc-act='info']").addEventListener("click", () => {
+          const infoEmbed = `
+            <div class="dc-embed" style="border-left-color:#3498DB;">
+              <div class="dc-embed-title">${replaceUnicodeEmojisInHtml("📝")} Info: ${escapeHtml(proj.name)}</div>
+              <div class="dc-embed-desc">${escapeHtml(proj.desc || "(Không có mô tả)")}</div>
+              <div class="dc-embed-fields">
+                <div><div class="dc-embed-field-name">${replaceUnicodeEmojisInHtml("👤")} Tác giả</div><div class="dc-embed-field-val">Người dùng</div></div>
+                <div><div class="dc-embed-field-name">${replaceUnicodeEmojisInHtml("✨")} ID</div><div class="dc-embed-field-val">${FIXED_NUMERIC_ID} / ${FIXED_CUSTOM_ID}</div></div>
+                <div><div class="dc-embed-field-name">${replaceUnicodeEmojisInHtml("⚡")} Plays</div><div class="dc-embed-field-val">0</div></div>
+                <div><div class="dc-embed-field-name">${replaceUnicodeEmojisInHtml("🏷️")} Forked</div><div class="dc-embed-field-val">No</div></div>
+                <div><div class="dc-embed-field-name">${replaceUnicodeEmojisInHtml("🎉")} Chơi nhanh (chữ)</div><div class="dc-embed-field-val"><code class="d-code-inline">sctool ${FIXED_CUSTOM_ID}</code></div></div>
+                <div><div class="dc-embed-field-name">${replaceUnicodeEmojisInHtml("🆔")} Chơi nhanh (số)</div><div class="dc-embed-field-val"><code class="d-code-inline">sctool ${FIXED_NUMERIC_ID}</code></div></div>
+              </div>
+            </div>
+          `;
+          appendEphemeralMessage("", infoEmbed);
+        });
+
+        botMsg.querySelector("[data-dc-act='contribute']").addEventListener("click", () => {
+          appendEphemeralMessage(proj.allow_contribute
+            ? "Gửi đóng góp câu thoại cho tác giả? (Form đóng góp đang BẬT)"
+            : "Đóng góp đã tắt.");
+        });
+
+        botMsg.querySelector("[data-dc-act='fork']").addEventListener("click", () => {
+          appendEphemeralMessage(proj.allow_fork
+            ? `Copy ID này: <code class="d-code-inline">${FIXED_NUMERIC_ID}</code> và dùng Menu 'Tạo Tool' -&gt; 'Fork'.`
+            : "Fork đã tắt.");
+        });
+
+        botMsg.querySelector("[data-dc-act='report']").addEventListener("click", () => {
+          appendEphemeralMessage(`Báo cáo vi phạm cho tool <code class="d-code-inline">${escapeHtml(proj.name)}</code> (ID: <code class="d-code-inline">${FIXED_NUMERIC_ID}</code>)?`);
+        });
+
+        feed.appendChild(botMsg);
+        feed.scrollTop = feed.scrollHeight;
+      }
+
+      function checkUrlTemplateParams() {
+        const params = new URLSearchParams(window.location.search);
+        if (!params.has("name") && !params.has("desc")) return;
+
+        const nameVal = (params.get("name") || "Ctool Mới").slice(0, 50);
+        const descVal = (params.get("desc") || "").slice(0, 75);
+
+        $("tpl-name").value = nameVal;
+        $("tpl-desc").value = descVal;
+        $("tpl-cnt-name").textContent = `${nameVal.length}/50`;
+        $("tpl-cnt-desc").textContent = `${descVal.length}/75`;
+        $("modal-url-template").classList.add("open");
+      }
+
+      function clearUrlQuery() {
+        try {
+          window.history.replaceState({}, document.title, window.location.pathname);
+        } catch (_) {}
+      }
+
+      function switchMobileTab(paneKey) {
+        document.querySelectorAll("[data-mobile-pane]").forEach((el) => {
+          el.classList.toggle("mobile-active", el.dataset.mobilePane === paneKey);
+        });
+        document.querySelectorAll("[data-mobile-tab]").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.mobileTab === paneKey);
+        });
+      }
+
+      function switchLeftTab(tabKey) {
+        document.querySelectorAll("[data-left-tab]").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.leftTab === tabKey);
+        });
+        $("left-tab-config").style.display = tabKey === "config" ? "block" : "none";
+        $("left-tab-debug").style.display = tabKey === "debug" ? "block" : "none";
+      }
+
+      function openNewProjectModal() {
+        $("project-dropdown").classList.remove("open");
+        $("new-proj-name").value = "";
+        $("new-proj-desc").value = "";
+        $("new-cnt-name").textContent = "0/50";
+        $("new-cnt-desc").textContent = "0/75";
+        $("toggle-new-preset-ranges").setAttribute("aria-checked", "true");
+        $("modal-new-project").classList.add("open");
+        setTimeout(() => $("new-proj-name").focus(), 30);
+      }
+
+      function renderAll() {
+        const proj = getActiveProject();
+        renderProjectDropdown();
+
+        const hasProject = Boolean(proj);
+        $("empty-workspace").classList.toggle("visible", !hasProject);
+        $("main-workspace").classList.toggle("hidden", !hasProject);
+        $("mobile-nav").classList.toggle("hidden", !hasProject);
+
+        if (!hasProject) return;
+
+        renderSettings();
+        renderBlocks();
+        renderDebug();
+      }
+
+      function bindEvents() {
+
+        $("btn-project-menu").addEventListener("click", (e) => {
+          e.stopPropagation();
+          $("theme-dropdown").classList.remove("open");
+          $("project-dropdown").classList.toggle("open");
+        });
+        $("btn-theme-menu").addEventListener("click", (e) => {
+          e.stopPropagation();
+          $("project-dropdown").classList.remove("open");
+          $("theme-dropdown").classList.toggle("open");
+        });
+        document.addEventListener("click", (e) => {
+          if (!e.target.closest(".dropdown-wrap")) {
+            $("project-dropdown").classList.remove("open");
+            $("theme-dropdown").classList.remove("open");
+          }
+          if (!e.target.closest("#line-move-select")) {
+            closeLineMoveSelect();
+          }
+        });
+
+        $("line-move-trigger").addEventListener("click", (e) => {
+          e.stopPropagation();
+          const wrap = $("line-move-select");
+          const isOpen = wrap.classList.toggle("open");
+          $("line-move-trigger").setAttribute("aria-expanded", String(isOpen));
+        });
+
+        $("btn-confirm-ok").addEventListener("click", () => resolveConfirmDialog(true));
+        $("btn-confirm-cancel").addEventListener("click", () => resolveConfirmDialog(false));
+        $("btn-confirm-close").addEventListener("click", () => resolveConfirmDialog(false));
+        $("modal-confirm").addEventListener("click", (e) => {
+          if (e.target === $("modal-confirm")) resolveConfirmDialog(false);
+        });
+
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") {
+            if ($("modal-confirm").classList.contains("open")) {
+              resolveConfirmDialog(false);
+              return;
+            }
+            if ($("line-move-select").classList.contains("open")) {
+              closeLineMoveSelect();
+              return;
+            }
+            $("project-dropdown").classList.remove("open");
+            $("theme-dropdown").classList.remove("open");
+            if ($("modal-line-editor").classList.contains("open")) closeLineEditorModal();
+            if ($("modal-new-project").classList.contains("open")) $("modal-new-project").classList.remove("open");
+          }
+        });
+
+        $("btn-empty-create").addEventListener("click", openNewProjectModal);
+        $("btn-empty-import").addEventListener("click", () => {
+          $("file-import-ctool").value = "";
+          $("file-import-ctool").click();
+        });
+
+        document.querySelectorAll("[data-left-tab]").forEach((btn) => {
+          btn.addEventListener("click", () => switchLeftTab(btn.dataset.leftTab));
+        });
+        document.querySelectorAll("[data-mobile-tab]").forEach((btn) => {
+          btn.addEventListener("click", () => switchMobileTab(btn.dataset.mobileTab));
+        });
+        $("btn-top-coverage").addEventListener("click", () => {
+          switchLeftTab("debug");
+          if (window.innerWidth <= 1080) switchMobileTab("settings");
+        });
+
+        $("inp-name").addEventListener("input", (e) => {
+          const p = getActiveProject();
+          if (!p) return;
+          p.name = e.target.value.slice(0, 50);
+          $("cnt-name").textContent = `${p.name.length}/50`;
+          $("active-project-label").textContent = p.name || "Chưa đặt tên";
+          saveStorage();
+          renderDebug();
+        });
+        $("inp-desc").addEventListener("input", (e) => {
+          const p = getActiveProject();
+          if (!p) return;
+          p.desc = e.target.value.slice(0, 75);
+          $("cnt-desc").textContent = `${p.desc.length}/75`;
+          saveStorage();
+          renderDebug();
+        });
+        $("toggle-fork").addEventListener("click", () => {
+          const p = getActiveProject();
+          if (!p) return;
+          p.allow_fork = !p.allow_fork;
+          $("toggle-fork").setAttribute("aria-checked", String(p.allow_fork));
+          saveStorage();
+        });
+        $("toggle-contribute").addEventListener("click", () => {
+          const p = getActiveProject();
+          if (!p) return;
+          p.allow_contribute = !p.allow_contribute;
+          $("toggle-contribute").setAttribute("aria-checked", String(p.allow_contribute));
+          saveStorage();
+        });
+
+        $("btn-fill-all-gaps").addEventListener("click", () => {
+          const p = getActiveProject();
+          if (!p) return;
+          const { gaps } = analyzeProject(p);
+          if (!gaps.length) return;
+          gaps.forEach((g) => p.ranges.push({ min: g.min, max: g.max, lines: [] }));
+          p.ranges.sort((a, b) => a.min - b.min);
+          saveStorage();
+          renderBlocks();
+          renderDebug();
+          renderProjectDropdown();
+          showToast(`Đã bù ${gaps.length} khoảng trống %`);
+        });
+
+        $("btn-add-range").addEventListener("click", () => {
+          const p = getActiveProject();
+          if (!p) return;
+          const analysis = analyzeProject(p);
+          if (analysis.gaps.length > 0) {
+            const g = analysis.gaps[0];
+            p.ranges.push({ min: g.min, max: g.max, lines: [] });
+            showToast(`Đã điền khoảng trống ${g.min}% – ${g.max}%`);
+          } else {
+            p.ranges.push({ min: 0, max: 100, lines: [] });
+          }
+          p.ranges.sort((a, b) => a.min - b.min);
+          saveStorage();
+          renderBlocks();
+          renderDebug();
+          renderProjectDropdown();
+        });
+
+        $("btn-sort-ranges").addEventListener("click", () => {
+          const p = getActiveProject();
+          if (!p) return;
+          p.ranges.sort((a, b) => a.min - b.min);
+          state.collapsedRanges.clear();
+          saveStorage();
+          renderBlocks();
+          showToast("Đã sắp xếp mốc từ 0% đến 100%");
+        });
+
+        $("line-editor-textarea").addEventListener("input", updateLineModalPreview);
+        $("line-editor-textarea").addEventListener("keydown", (e) => {
+          if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+            e.preventDefault();
+            $("btn-save-line-modal").click();
+          }
+        });
+        $("btn-close-line-modal").addEventListener("click", closeLineEditorModal);
+        $("btn-cancel-line-modal").addEventListener("click", closeLineEditorModal);
+        $("modal-line-editor").addEventListener("click", (e) => {
+          if (e.target === $("modal-line-editor")) closeLineEditorModal();
+        });
+
+        $("btn-line-move-up").addEventListener("click", () => {
+          const p = getActiveProject();
+          if (!p || !state.editingLine || state.editingLine.lineIdx <= 0) return;
+          const { rangeIdx, lineIdx } = state.editingLine;
+          const lines = p.ranges[rangeIdx].lines;
+          [lines[lineIdx - 1], lines[lineIdx]] = [lines[lineIdx], lines[lineIdx - 1]];
+          state.editingLine.lineIdx = lineIdx - 1;
+          saveStorage();
+          renderBlocks();
+          openLineEditorModal(rangeIdx, lineIdx - 1);
+        });
+
+        $("btn-line-move-down").addEventListener("click", () => {
+          const p = getActiveProject();
+          if (!p || !state.editingLine) return;
+          const { rangeIdx, lineIdx } = state.editingLine;
+          const lines = p.ranges[rangeIdx].lines;
+          if (lineIdx < 0 || lineIdx >= lines.length - 1) return;
+          [lines[lineIdx + 1], lines[lineIdx]] = [lines[lineIdx], lines[lineIdx + 1]];
+          state.editingLine.lineIdx = lineIdx + 1;
+          saveStorage();
+          renderBlocks();
+          openLineEditorModal(rangeIdx, lineIdx + 1);
+        });
+
+        $("btn-save-line-modal").addEventListener("click", () => {
+          const p = getActiveProject();
+          if (!p || !state.editingLine) return;
+          const text = $("line-editor-textarea").value;
+          if (!text.trim()) {
+            showToast("Câu thoại không được để trống.");
+            return;
+          }
+          if (text.length > MAX_LINE_LEN) {
+            showToast(`Câu thoại vượt quá ${MAX_LINE_LEN} ký tự.`);
+            return;
+          }
+          const { rangeIdx, lineIdx } = state.editingLine;
+          const destRangeIdx = Number(state.selectedMoveRangeIdx);
+
+          if (lineIdx === -1) {
+            p.ranges[destRangeIdx].lines.push(text);
+          } else if (destRangeIdx === rangeIdx) {
+            p.ranges[rangeIdx].lines[lineIdx] = text;
+          } else {
+            p.ranges[rangeIdx].lines.splice(lineIdx, 1);
+            p.ranges[destRangeIdx].lines.push(text);
+          }
+          saveStorage();
+          closeLineEditorModal();
+          renderBlocks();
+          renderDebug();
+          renderProjectDropdown();
+        });
+
+        $("btn-delete-line-modal").addEventListener("click", () => {
+          const p = getActiveProject();
+          if (!p || !state.editingLine || state.editingLine.lineIdx === -1) return;
+          p.ranges[state.editingLine.rangeIdx].lines.splice(state.editingLine.lineIdx, 1);
+          saveStorage();
+          closeLineEditorModal();
+          renderBlocks();
+          renderDebug();
+          renderProjectDropdown();
+          showToast("Đã xóa câu thoại");
+        });
+
+        $("md-toolbar").addEventListener("click", (e) => {
+          const btn = e.target.closest(".md-tool-btn");
+          if (!btn) return;
+          const ta = $("line-editor-textarea");
+          const s = ta.selectionStart;
+          const end = ta.selectionEnd;
+          const selected = ta.value.slice(s, end);
+          if (btn.dataset.wrap) {
+            const w = btn.dataset.wrap;
+            const replacement = `${w}${selected || "nội dung"}${w}`;
+            ta.setRangeText(replacement, s, end, "select");
+          } else if (btn.dataset.insert) {
+            ta.setRangeText(btn.dataset.insert, s, end, "end");
+          }
+          ta.focus();
+          updateLineModalPreview();
+        });
+
+        $("btn-new-project").addEventListener("click", openNewProjectModal);
+        $("new-proj-name").addEventListener("input", (e) => {
+          $("new-cnt-name").textContent = `${e.target.value.length}/50`;
+        });
+        $("new-proj-desc").addEventListener("input", (e) => {
+          $("new-cnt-desc").textContent = `${e.target.value.length}/75`;
+        });
+        $("new-proj-name").addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            $("btn-confirm-new-modal").click();
+          }
+        });
+        $("toggle-new-preset-ranges").addEventListener("click", () => {
+          const el = $("toggle-new-preset-ranges");
+          const next = el.getAttribute("aria-checked") !== "true";
+          el.setAttribute("aria-checked", String(next));
+        });
+        $("btn-close-new-modal").addEventListener("click", () => $("modal-new-project").classList.remove("open"));
+        $("btn-cancel-new-modal").addEventListener("click", () => $("modal-new-project").classList.remove("open"));
+        $("modal-new-project").addEventListener("click", (e) => {
+          if (e.target === $("modal-new-project")) $("modal-new-project").classList.remove("open");
+        });
+        $("btn-confirm-new-modal").addEventListener("click", () => {
+          const name = $("new-proj-name").value.trim() || "Ctool Mới";
+          const desc = $("new-proj-desc").value.trim();
+          const withPreset = $("toggle-new-preset-ranges").getAttribute("aria-checked") === "true";
+          const proj = createNewProject(name, desc, withPreset);
+          state.projects.unshift(proj);
+          state.activeUid = proj.uid;
+          state.collapsedRanges.clear();
+          saveStorage();
+          $("modal-new-project").classList.remove("open");
+          renderAll();
+          showToast(`Đã tạo "${proj.name}"`);
+        });
+
+        $("btn-duplicate-project").addEventListener("click", () => {
+          $("project-dropdown").classList.remove("open");
+          const src = getActiveProject();
+          if (!src) return;
+          const copy = normalizeProject(JSON.parse(JSON.stringify(src)));
+          copy.uid = genUid();
+          copy.name = `${src.name} (Copy)`.slice(0, 50);
+          state.projects.unshift(copy);
+          state.activeUid = copy.uid;
+          state.collapsedRanges.clear();
+          saveStorage();
+          renderAll();
+          showToast("Đã nhân bản dự án");
+        });
+
+        $("btn-delete-project").addEventListener("click", async () => {
+          $("project-dropdown").classList.remove("open");
+          const cur = getActiveProject();
+          if (!cur) return;
+          const ok = await showConfirmDialog({
+            title: "Xóa dự án",
+            message: `Bạn có chắc muốn xóa vĩnh viễn dự án "${cur.name}"? Mọi mốc phần trăm và câu thoại trong dự án này sẽ bị xóa.`,
+            confirmText: "Xóa vĩnh viễn",
+            danger: true
+          });
+          if (ok) {
+            state.projects = state.projects.filter((p) => p.uid !== cur.uid);
+            state.activeUid = state.projects[0] ? state.projects[0].uid : null;
+            state.collapsedRanges.clear();
+            saveStorage();
+            renderAll();
+            showToast("Đã xóa dự án");
+          }
+        });
+
+        $("tpl-name").addEventListener("input", (e) => {
+          $("tpl-cnt-name").textContent = `${e.target.value.length}/50`;
+        });
+        $("tpl-desc").addEventListener("input", (e) => {
+          $("tpl-cnt-desc").textContent = `${e.target.value.length}/75`;
+        });
+        $("btn-tpl-skip").addEventListener("click", () => {
+          $("modal-url-template").classList.remove("open");
+          clearUrlQuery();
+        });
+        $("btn-tpl-confirm").addEventListener("click", () => {
+          const name = $("tpl-name").value.trim() || "Ctool Mới";
+          const desc = $("tpl-desc").value.trim();
+          const proj = createNewProject(name, desc, true);
+          state.projects.unshift(proj);
+          state.activeUid = proj.uid;
+          state.collapsedRanges.clear();
+          saveStorage();
+          $("modal-url-template").classList.remove("open");
+          clearUrlQuery();
+          renderAll();
+          showToast(`Đã tạo "${proj.name}" từ liên kết Discord`);
+        });
+
+        $("btn-export-ctool").addEventListener("click", () => {
+          const p = getActiveProject();
+          if (!p) return;
+          const analysis = analyzeProject(p);
+          if (!analysis.apiSafe) {
+            showToast("Có nội dung vượt giới hạn Discord API. Kiểm tra tab Debug!");
+            switchLeftTab("debug");
+            if (window.innerWidth <= 1080) switchMobileTab("settings");
+            return;
+          }
+          const bin = encodeCToolBinary(p);
+          const blob = new Blob([bin], { type: "application/octet-stream" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          const safeFile = (p.name || "ctool")
+            .toLowerCase()
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .replace(/[^a-z0-9_-]+/g, "-")
+            .replace(/^-|-$/g, "") || "mingseng-ctool";
+          a.href = url;
+          a.download = `${safeFile}.ctool`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+          showToast(`Đã xuất ${safeFile}.ctool (${bin.length} bytes)`);
+        });
+
+        $("btn-import-ctool").addEventListener("click", () => {
+          $("file-import-ctool").value = "";
+          $("file-import-ctool").click();
+        });
+
+        $("file-import-ctool").addEventListener("change", async (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          try {
+            const buf = await file.arrayBuffer();
+            const imported = decodeCToolBinary(buf);
+            state.projects.unshift(imported);
+            state.activeUid = imported.uid;
+            state.collapsedRanges.clear();
+            saveStorage();
+            renderAll();
+            showToast(`Đã nhập "${imported.name}" thành công`);
+          } catch (err) {
+            showToast(`Nhập thất bại: ${err.message}`);
+          }
+        });
+
+        $("btn-dc-send").addEventListener("click", () => runDiscordSimulation());
+        $("dc-cmd-token").addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            runDiscordSimulation();
+          }
+        });
+        $("dc-cmd-token").addEventListener("blur", () => {
+          const parsed = parseAndSanitizeCommandToken($("dc-cmd-token").value);
+          $("dc-cmd-token").value = parsed.display;
+        });
+
+        document.querySelectorAll("[data-test-val]").forEach((chip) => {
+          chip.addEventListener("click", () => {
+            $("dc-cmd-token").value = chip.dataset.testVal;
+            runDiscordSimulation();
+          });
+        });
+
+        $("btn-dc-help").addEventListener("click", () => {
+          $("dc-help-box").classList.toggle("open");
+        });
+
+        $("btn-dc-mode").addEventListener("click", () => {
+          state.dcLight = !state.dcLight;
+          $("discord-wrap").classList.toggle("dc-light", state.dcLight);
+          $("line-mini-preview").classList.toggle("dc-light", state.dcLight);
+          $("btn-dc-mode").textContent = state.dcLight ? "Sáng" : "Tối";
+        });
+
+        $("btn-dc-clear").addEventListener("click", () => {
+          $("dc-messages").querySelectorAll(".dc-msg").forEach((m) => m.remove());
+        });
+      }
+
+      function init() {
+        loadStorage();
+        const savedTheme = localStorage.getItem(THEME_STORAGE_KEY) || "dark-neutral";
+        applyTheme(savedTheme);
+        bindColorPickerEvents();
+        bindEvents();
+        renderAll();
+        checkUrlTemplateParams();
+      }
+
+      document.addEventListener("DOMContentLoaded", init);
+    })();
+  </script>
+</body>
+</html>
