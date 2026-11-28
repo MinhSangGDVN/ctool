@@ -80,8 +80,13 @@
       --dc-hover: rgba(255, 255, 255, 0.035);
       --dc-btn-gray: #4E5058;
       --dc-btn-gray-hover: #6D6F78;
+      --dc-btn-green: #248046;
+      --dc-btn-green-hover: #1A6334;
       --dc-btn-red: #DA373C;
       --dc-btn-red-hover: #A1282C;
+      --dc-v2-bg: #2B2D31;
+      --dc-v2-border: rgba(255, 255, 255, 0.08);
+      --dc-v2-sep: rgba(255, 255, 255, 0.09);
       --dc-ephemeral-bg: rgba(88, 101, 242, 0.08);
       --dc-code-bg: #1E1F22;
       --dc-code-border: #1A1B1E;
@@ -1654,6 +1659,9 @@
       --dc-hover: rgba(6, 6, 7, 0.03);
       --dc-btn-gray: #6D6F78;
       --dc-btn-gray-hover: #4E5058;
+      --dc-v2-bg: #F2F3F5;
+      --dc-v2-border: rgba(0, 0, 0, 0.08);
+      --dc-v2-sep: rgba(0, 0, 0, 0.1);
       --dc-ephemeral-bg: rgba(88, 101, 242, 0.07);
       --dc-code-bg: #E3E5E8;
       --dc-code-border: #D4D7DC;
@@ -1927,17 +1935,80 @@
     .dc-btn:hover {
       background: var(--dc-btn-gray-hover);
     }
+    .dc-btn.success {
+      background: var(--dc-btn-green);
+    }
+    .dc-btn.success:hover {
+      background: var(--dc-btn-green-hover);
+    }
     .dc-btn.danger {
       background: var(--dc-btn-red);
     }
     .dc-btn.danger:hover {
       background: var(--dc-btn-red-hover);
     }
+    .dc-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    .dc-btn:disabled:hover {
+      background: var(--dc-btn-gray);
+    }
+    .dc-btn.success:disabled:hover {
+      background: var(--dc-btn-green);
+    }
+    .dc-btn.danger:disabled:hover {
+      background: var(--dc-btn-red);
+    }
     .dc-btn .d-emoji {
       width: 17px;
       height: 17px;
       margin: 0;
       vertical-align: middle;
+    }
+
+    .dc-v2-container {
+      margin-top: 4px;
+      background: var(--dc-v2-bg);
+      border: 1px solid var(--dc-v2-border);
+      border-left: 4px solid #3498DB;
+      border-radius: 8px;
+      padding: 12px 14px;
+      max-width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .dc-v2-text {
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: var(--dc-text);
+      word-break: break-word;
+    }
+    .dc-v2-text .d-h1:first-child,
+    .dc-v2-text .d-h2:first-child,
+    .dc-v2-text .d-h3:first-child {
+      margin-top: 0;
+    }
+    .dc-v2-text .d-h1:last-child,
+    .dc-v2-text .d-h2:last-child,
+    .dc-v2-text .d-h3:last-child {
+      margin-bottom: 0;
+    }
+    .dc-v2-sep {
+      height: 1px;
+      background: var(--dc-v2-sep);
+      margin: 2px 0;
+      width: 100%;
+    }
+    .dc-v2-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 2px;
+    }
+    .dc-v2-actions .dc-btn {
+      border-radius: 6px;
     }
 
     .dc-ephemeral-note {
@@ -3203,6 +3274,7 @@
 
       const FIXED_NUMERIC_ID = "0";
       const FIXED_CUSTOM_ID = "example";
+      const CONTRIBUTE_MAX_USES = 2;
 
       const DEFAULT_COLORS = [0x3498db, 0xf1c40f, 0xe74c3c, 0xe91e63, 0x2ecc71, 0x9b59b6];
       const MAX_LINE_LEN = 3500;
@@ -3275,6 +3347,7 @@
       }
 
       function createNewProject(name, desc, withPresetRanges = true) {
+        const now = Date.now();
         return {
           uid: genUid(),
           id: FIXED_NUMERIC_ID,
@@ -3283,11 +3356,16 @@
           color: randomDefaultColor(),
           allow_fork: true,
           allow_contribute: true,
+          created_at: now,
+          updated_at: now,
           ranges: withPresetRanges ? createPresetRanges() : []
         };
       }
 
       function normalizeProject(raw) {
+        const now = Date.now();
+        const createdAt = Number.isFinite(Number(raw.created_at)) ? Number(raw.created_at) : now;
+        const updatedAt = Number.isFinite(Number(raw.updated_at)) ? Number(raw.updated_at) : createdAt;
         return {
           uid: raw.uid || genUid(),
           id: FIXED_NUMERIC_ID,
@@ -3296,6 +3374,8 @@
           color: typeof raw.color === "number" ? (raw.color & 0xFFFFFF) : randomDefaultColor(),
           allow_fork: raw.allow_fork !== undefined ? Boolean(raw.allow_fork) : true,
           allow_contribute: raw.allow_contribute !== undefined ? Boolean(raw.allow_contribute) : true,
+          created_at: createdAt,
+          updated_at: updatedAt,
           ranges: Array.isArray(raw.ranges)
             ? raw.ranges.map((r) => ({
                 min: Number(r.min) || 0,
@@ -3311,7 +3391,11 @@
         return state.projects.find((p) => p.uid === state.activeUid) || state.projects[0];
       }
 
-      function saveStorage() {
+      function saveStorage(touchActive = true) {
+        if (touchActive) {
+          const active = getActiveProject();
+          if (active) active.updated_at = Date.now();
+        }
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify({
             projects: state.projects,
@@ -3346,7 +3430,7 @@
               if (filtered.length > 0) {
                 state.projects = filtered.map(normalizeProject);
                 state.activeUid = state.projects[0].uid;
-                saveStorage();
+                saveStorage(false);
                 return;
               }
             }
@@ -3896,7 +3980,7 @@
           btn.addEventListener("click", () => {
             state.activeUid = p.uid;
             state.collapsedRanges.clear();
-            saveStorage();
+            saveStorage(false);
             $("project-dropdown").classList.remove("open");
             renderAll();
           });
@@ -4435,6 +4519,63 @@
         return `Hôm nay lúc ${hh}:${mm}`;
       }
 
+      function formatDateTime(ts) {
+        const d = Number.isFinite(Number(ts)) ? new Date(Number(ts)) : new Date();
+        const dd = String(d.getDate()).padStart(2, "0");
+        const mo = String(d.getMonth() + 1).padStart(2, "0");
+        const yyyy = d.getFullYear();
+        const hh = String(d.getHours()).padStart(2, "0");
+        const mm = String(d.getMinutes()).padStart(2, "0");
+        return `${dd}/${mo}/${yyyy} ${hh}:${mm}`;
+      }
+
+      function escapeDiscordMentions(str) {
+        return String(str || "")
+          .replace(/<@([!&]?\d+)>/g, "<@\u200B$1>")
+          .replace(/@(everyone|here|Người dùng)/gi, "@\u200B$1");
+      }
+
+      function buildV2InfoHtml(tool) {
+        const accentColor = intToHex(tool.color);
+        const titleMd = `## ℹ️ ${escapeDiscordMentions(tool.name || "Ctool")}`;
+        const descMd = tool.desc && tool.desc.trim()
+          ? escapeDiscordMentions(tool.desc)
+          : "*Không có mô tả.*";
+        const createdDisp = formatDateTime(tool.created_at);
+        const updatedDisp = formatDateTime(tool.updated_at);
+        const detailsHtml = [
+          `• <strong>Tác giả:</strong> <span class="d-link">username</span>`,
+          `• <strong>ID Số / Custom ID:</strong> <code class="d-code-inline">${FIXED_NUMERIC_ID}</code> / <code class="d-code-inline">${FIXED_CUSTOM_ID}</code>`,
+          `• <strong>Lượt chơi:</strong> <strong>0</strong> ${replaceUnicodeEmojisInHtml("⚡")}`,
+          `• <strong>Ngày tạo:</strong> ${escapeHtml(createdDisp)}`,
+          `• <strong>Cập nhật lần cuối:</strong> ${escapeHtml(updatedDisp)}`,
+          `• <strong>Forked:</strong> Không`,
+          `• <strong>Chơi nhanh:</strong> <code class="d-code-inline">sctool ${FIXED_NUMERIC_ID}</code> hoặc <code class="d-code-inline">sctool ${FIXED_CUSTOM_ID}</code>`
+        ].join("<br>");
+
+        return `
+          <div class="dc-v2-container" style="border-left-color:${accentColor};">
+            <div class="dc-v2-text">${renderDiscordMarkdown(titleMd)}</div>
+            <div class="dc-v2-text">${renderDiscordMarkdown(descMd)}</div>
+            <div class="dc-v2-sep"></div>
+            <div class="dc-v2-text">${detailsHtml}</div>
+          </div>
+        `;
+      }
+
+      function buildV2ConfirmHtml({ accentColor, titleText, descText, btnLabel, btnEmoji, btnStyle }) {
+        return `
+          <div class="dc-v2-container" style="border-left-color:${accentColor};">
+            <div class="dc-v2-text">${renderDiscordMarkdown(titleText)}</div>
+            <div class="dc-v2-text">${renderDiscordMarkdown(descText)}</div>
+            <div class="dc-v2-sep"></div>
+            <div class="dc-v2-actions">
+              <button class="dc-btn ${btnStyle}" type="button" disabled aria-disabled="true">${replaceUnicodeEmojisInHtml(btnEmoji)}<span>${escapeHtml(btnLabel)}</span></button>
+            </div>
+          </div>
+        `;
+      }
+
       function parseAndSanitizeCommandToken(rawStr) {
         const trimmed = String(rawStr || "").trim();
         if (!trimmed || trimmed.toLowerCase() === "random") {
@@ -4575,38 +4716,56 @@
           </div>
         `;
 
+        const getLatestTool = () => state.projects.find((p) => p.uid === proj.uid) || proj;
+
         botMsg.querySelector("[data-dc-act='info']").addEventListener("click", () => {
-          const infoEmbed = `
-            <div class="dc-embed" style="border-left-color:#3498DB;">
-              <div class="dc-embed-title">${replaceUnicodeEmojisInHtml("📝")} Info: ${escapeHtml(proj.name)}</div>
-              <div class="dc-embed-desc">${escapeHtml(proj.desc || "(Không có mô tả)")}</div>
-              <div class="dc-embed-fields">
-                <div><div class="dc-embed-field-name">${replaceUnicodeEmojisInHtml("👤")} Tác giả</div><div class="dc-embed-field-val">Người dùng</div></div>
-                <div><div class="dc-embed-field-name">${replaceUnicodeEmojisInHtml("✨")} ID</div><div class="dc-embed-field-val">${FIXED_NUMERIC_ID} / ${FIXED_CUSTOM_ID}</div></div>
-                <div><div class="dc-embed-field-name">${replaceUnicodeEmojisInHtml("⚡")} Plays</div><div class="dc-embed-field-val">0</div></div>
-                <div><div class="dc-embed-field-name">${replaceUnicodeEmojisInHtml("🏷️")} Forked</div><div class="dc-embed-field-val">No</div></div>
-                <div><div class="dc-embed-field-name">${replaceUnicodeEmojisInHtml("🎉")} Chơi nhanh (chữ)</div><div class="dc-embed-field-val"><code class="d-code-inline">sctool ${FIXED_CUSTOM_ID}</code></div></div>
-                <div><div class="dc-embed-field-name">${replaceUnicodeEmojisInHtml("🆔")} Chơi nhanh (số)</div><div class="dc-embed-field-val"><code class="d-code-inline">sctool ${FIXED_NUMERIC_ID}</code></div></div>
-              </div>
-            </div>
-          `;
-          appendEphemeralMessage("", infoEmbed);
+          const latest = getLatestTool();
+          appendEphemeralMessage("", buildV2InfoHtml(latest));
         });
 
         botMsg.querySelector("[data-dc-act='contribute']").addEventListener("click", () => {
-          appendEphemeralMessage(proj.allow_contribute
-            ? "Gửi đóng góp câu thoại cho tác giả? (Form đóng góp đang BẬT)"
-            : "Đóng góp đã tắt.");
+          const latest = getLatestTool();
+          if (!latest.allow_contribute) {
+            appendEphemeralMessage(renderDiscordMarkdown("❌ Tác giả đã tắt nhận đóng góp cho tool này."));
+            return;
+          }
+          const confirmV2 = buildV2ConfirmHtml({
+            accentColor: "#2ECC71",
+            titleText: "### 📩 Gửi đóng góp cho tác giả",
+            descText:
+              `Bạn muốn mở form gửi góp ý / đề xuất câu thoại cho tool **${escapeDiscordMentions(latest.name || "Ctool")}** (\`${FIXED_NUMERIC_ID}\`)?\n` +
+              `-# Giới hạn: tối đa ${CONTRIBUTE_MAX_USES} lần / 6 giờ trên mỗi tool (còn lại: **${CONTRIBUTE_MAX_USES}** lượt).`,
+            btnLabel: "Mở Form",
+            btnEmoji: "📩",
+            btnStyle: "success"
+          });
+          appendEphemeralMessage("", confirmV2);
         });
 
         botMsg.querySelector("[data-dc-act='fork']").addEventListener("click", () => {
-          appendEphemeralMessage(proj.allow_fork
-            ? `Copy ID này: <code class="d-code-inline">${FIXED_NUMERIC_ID}</code> và dùng Menu 'Tạo Tool' -&gt; 'Fork'.`
-            : "Fork đã tắt.");
+          const latest = getLatestTool();
+          if (!latest.allow_fork) {
+            appendEphemeralMessage(renderDiscordMarkdown("❌ Tác giả đã tắt quyền Fork cho tool này."));
+            return;
+          }
+          appendEphemeralMessage(renderDiscordMarkdown(
+            `🏷️ Copy ID này: \`${FIXED_NUMERIC_ID}\` ➜ Mở \`sctool\` ➜ Chọn tab **Studio** ➜ Bấm **Tạo Tool Mới** và dán vào ô **Fork từ ID**.`
+          ));
         });
 
         botMsg.querySelector("[data-dc-act='report']").addEventListener("click", () => {
-          appendEphemeralMessage(`Báo cáo vi phạm cho tool <code class="d-code-inline">${escapeHtml(proj.name)}</code> (ID: <code class="d-code-inline">${FIXED_NUMERIC_ID}</code>)?`);
+          const latest = getLatestTool();
+          const confirmV2 = buildV2ConfirmHtml({
+            accentColor: "#E74C3C",
+            titleText: "### ⚠️ Báo cáo vi phạm",
+            descText:
+              `Bạn muốn gửi báo cáo vi phạm cho tool **${escapeDiscordMentions(latest.name || "Ctool")}** (\`${FIXED_NUMERIC_ID}\`) tới Admin?\n\n` +
+              `🚨 **Cảnh báo:** Báo cáo giả, sai sự thật hoặc cố tình lạm dụng tính năng báo cáo có thể dẫn đến các hình phạt, bao gồm **cấm tài khoản**.`,
+            btnLabel: "Báo cáo",
+            btnEmoji: "⚠️",
+            btnStyle: "danger"
+          });
+          appendEphemeralMessage("", confirmV2);
         });
 
         feed.appendChild(botMsg);
